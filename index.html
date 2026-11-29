@@ -319,6 +319,157 @@ def({id:'aiaudit',grp:'Choose a role and build your evidence',ch:'Chapter 5',for
    return h+'</div>';}
  }});
 
+def({id:'builder',grp:'Choose a role and build your evidence',ch:'Chapters 4, 5, 7 and 8',t:'ATS résumé builder',
+ d:'Enter your résumé section by section and download a plain, single-column, ATS-safe Word file, plain text or PDF. Imports dates from your master timeline and matches keywords against a pasted posting.',
+ kind:'custom',render:renderBuilder});
+
+/* ---------- minimal zip (store only) for .docx ---------- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zip(files){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  files.forEach(f=>{const name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+    const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dt),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)]);
+    parts.push(lh,name,data);
+    cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dt),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),name);
+    off+=lh.length+name.length+data.length;});
+  const cdLen=cd.reduce((s,a)=>s+a.length,0);
+  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdLen),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}
+
+/* ---------- résumé model → lines ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mfmt=s=>{if(!s)return '';const m=/^(\d{4})-(\d{2})$/.exec(s);return m?MON[+m[2]-1]+' '+m[1]:s;};
+const range=(a,b,now)=>[mfmt(a),now?'Present':mfmt(b)].filter(Boolean).join('–');
+const SCOPES=['','Production','Supervised','Simulated','Training environment','Study'];
+const SCOPE_TXT={Production:'production',Supervised:'supervised',Simulated:'simulated',"Training environment":'training environment, no production access',Study:'study'};
+function blankResume(){return {c:{name:'',cred:'',city:'',phone:'',email:'',link:'',target:'',extra:''},summary:'',exp:[{}],samples:[],edu:[{}],lic:'',skills:[{}],lang:'',posting:'',opts:{eduFirst:false,sampleHead:'Training and Work Samples',summaryHead:'Summary'}};}
+function resumeLines(R){
+  const L=[];const c=R.c;const push=(type,text,extra)=>{if(text&&String(text).trim())L.push(Object.assign({type,text:String(text).trim()},extra||{}));};
+  push('name',[c.name,c.cred].filter(Boolean).join(', '));
+  push('contact',[c.city,c.phone,c.email,c.link].filter(Boolean).join(' | '));
+  push('contact',[c.target?('Target: '+c.target):'',c.extra].filter(Boolean).join(' | '));
+  const sec={};
+  sec.summary=()=>{if(R.summary.trim()){push('head',R.opts.summaryHead||'Summary');R.summary.split(/\n+/).forEach(p=>push('p',p));}};
+  sec.exp=()=>{const E=R.exp.filter(e=>e.title||e.emp);if(!E.length)return;push('head','Experience');
+    E.forEach(e=>{const title=e.title+(e.payroll?` (payroll title: ${e.payroll})`:'');push('role',title);
+      const org=e.via?`Contract via ${e.via}, placed at ${e.emp||'[client]'}`:[e.emp,e.client?('client: '+e.client):''].filter(Boolean).join(', ');
+      push('sub',[org,e.loc,range(e.from,e.to,e.now)+(e.status&&e.status!=='Permanent'?` (${e.status.toLowerCase()})`:'')].filter(Boolean).join(' | '));
+      (e.bullets||'').split('\n').map(s=>s.replace(/^\s*[-•*]\s*/,'')).filter(s=>s.trim()).forEach(b=>push('b',b));});};
+  sec.samples=()=>{const S=R.samples.filter(s=>s.text);if(!S.length)return;push('head',R.opts.sampleHead||'Training and Work Samples');
+    S.forEach(s=>{let t=s.text.trim();const sc=SCOPE_TXT[s.scope];if(sc&&!new RegExp(sc.split(',')[0],'i').test(t))t=t.replace(/\.?$/,`. ${sc[0].toUpperCase()+sc.slice(1)}.`);push('b',t);});};
+  sec.edu=()=>{const E=R.edu.filter(e=>e.deg||e.inst);if(!E.length)return;push('head','Education');
+    E.forEach(e=>push('b',[e.deg,e.inst,e.loc,range(e.from,e.to)].filter(Boolean).join(', ')+(e.score?`. ${e.score}`:'')));};
+  sec.lic=()=>{const ls=R.lic.split('\n').filter(s=>s.trim());if(!ls.length)return;push('head','Licensure and Certification');ls.forEach(l=>push('b',l));};
+  sec.skills=()=>{const S=R.skills.filter(s=>s.text);if(!S.length&&!R.lang)return;push('head','Skills');
+    S.forEach(s=>{const sc=SCOPE_TXT[s.scope];push('b',s.text.trim()+(sc&&!/\(/.test(s.text)?` (${sc})`:''));});if(R.lang)push('b','Languages: '+R.lang);};
+  const order=R.opts.eduFirst?['summary','edu','exp','samples','lic','skills']:['summary','exp','samples','edu','lic','skills'];
+  order.forEach(k=>sec[k]());return L;}
+function resumeText(L){let t='';L.forEach(l=>{if(l.type==='head')t+='\n'+l.text.toUpperCase()+'\n';else if(l.type==='b')t+='- '+l.text+'\n';else t+=l.text+'\n';});return t.trim()+'\n';}
+function resumeDocx(L){
+  const x=s=>esc(s).replace(/&#39;/g,'&apos;');
+  const run=(t,o)=>`<w:r><w:rPr>${o&&o.b?'<w:b/>':''}${o&&o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${o&&o.caps?'<w:caps/>':''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const para=(inner,pPr)=>`<w:p><w:pPr>${pPr||''}</w:pPr>${inner}</w:p>`;
+  let body='';
+  L.forEach(l=>{switch(l.type){
+    case 'name':body+=para(run(l.text,{b:1,sz:32}),'<w:spacing w:after="40"/>');break;
+    case 'contact':body+=para(run(l.text,{sz:20}),'<w:spacing w:after="20"/>');break;
+    case 'head':body+=para(run(l.text,{b:1,caps:1,sz:22}),'<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="808080"/></w:pBdr><w:spacing w:before="200" w:after="60"/>');break;
+    case 'role':body+=para(run(l.text,{b:1}),'<w:keepNext/><w:spacing w:before="100" w:after="0"/>');break;
+    case 'sub':body+=para(run(l.text),'<w:keepNext/><w:spacing w:after="40"/>');break;
+    case 'b':body+=para(run(l.text),'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="30"/><w:ind w:left="360" w:hanging="270"/>');break;
+    default:body+=para(run(l.text),'<w:spacing w:after="60"/>');}});
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  return zip([
+   {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>'},
+   {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+   {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>'},
+   {name:'word/styles.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="252" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`},
+   {name:'word/numbering.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="270"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`},
+   {name:'word/document.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1008" w:right="1080" w:bottom="1008" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`}]);}
+
+/* ---------- keyword match ---------- */
+const PV_TERMS=['pharmacovigilance','drug safety','ICSR','case processing','case intake','triage','data entry','narrative','narratives','MedDRA','MedDRA coding','WHODrug','coding','follow-up','literature screening','literature','signal detection','signal management','signal','aggregate report','PSUR','PBRER','DSUR','RMP','risk management','SAE reconciliation','reconciliation','SAE','SUSAR','causality','seriousness','expectedness','listedness','medical review','quality control','QC','CAPA','SOP','audit','inspection','GVP','ICH','E2B','E2B(R3)','EudraVigilance','FAERS','21 CFR','safety database','Argus','ARISg','Vault Safety','LSMV','Empirica','EDC','clinical trial','postmarketing','post-marketing','spontaneous','regulatory reporting','submission','expedited','compliance','metrics','training','Excel','medical information','product complaint','vendor','CRO','labeling','benefit-risk','QPPV','PV agreement','SDEA'];
+const STOP=new Set('the and for with you our will are this that from have has your who can all any not but its into such as of to in on at by or an a be is it we they their them us may must should would able including include includes within across per other related relevant ensure ensuring provide providing support supporting work working role team teams company position candidate candidates experience years year knowledge skills ability strong excellent good preferred required requirements responsibilities duties job location remote hybrid based day days etc also well using use used new more one two three'.split(' '));
+function keywordMatch(posting,text){
+  const P=posting.toLowerCase(),T=text.toLowerCase();if(!P.trim())return null;
+  const has=(hay,term)=>new RegExp('(^|[^a-z0-9])'+term.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(hay);
+  const terms=new Map();PV_TERMS.forEach(t=>{if(has(P,t))terms.set(t.toLowerCase(),t);});
+  const words=P.replace(/[^a-z0-9()\- ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+  const bi={};for(let i=0;i<words.length-1;i++){const b=words[i]+' '+words[i+1];bi[b]=(bi[b]||0)+1;}
+  Object.entries(bi).filter(([b,n])=>n>=2).forEach(([b])=>{if(![...terms.keys()].some(k=>k.includes(b)||b.includes(k)))terms.set(b,b);});
+  // drop single words fully contained in a longer matched term
+  const list=[...terms.values()].filter((t,i,a)=>!a.some(o=>o!==t&&o.toLowerCase().includes(t.toLowerCase())&&has(P,o)&&o.length>t.length&&!/^(ICSR|QC|SAE|SOP|CRO|EDC)$/.test(t)));
+  return {found:list.filter(t=>has(T,t)),missing:list.filter(t=>!has(T,t))};}
+
+/* ---------- builder UI ---------- */
+function renderBuilder(tool){
+  const key='builder';let R=Object.assign(blankResume(),load(key,{}));R.c=Object.assign(blankResume().c,R.c);R.opts=Object.assign(blankResume().opts,R.opts);
+  const v=$('#view');const sv=()=>save(key,R);
+  const inp=(path,label,val,o)=>{o=o||{};const id='b_'+path.replace(/\W/g,'_');const a=`id="${id}" data-b="${path}"`;
+    const field=o.area?`<textarea ${a} rows="${o.rows||3}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>${esc(val)}</textarea>`:o.sel?`<select ${a}>${o.sel.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('')}</select>`:o.chk?'':`<input type="${o.type||'text'}" ${a} value="${esc(val)}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>`;
+    if(o.chk)return `<div class="${o.w?'wide':''}"><label class="inline"><input type="checkbox" ${a}${val?' checked':''}>${esc(label)}</label></div>`;
+    return `<div class="${o.w?'wide':''}"><label for="${id}">${esc(label)}</label>${field}${o.h?`<div class="hint">${o.h}</div>`:''}</div>`;};
+  const draw=()=>{
+    const tl=(load('timeline',{rows:[]}).rows||[]).filter(r=>r.from);
+    let h=toolHeader(tool)+`<div class="notice">ATS-safe means plain: one column, standard headings, no tables, text boxes, columns, icons, photos or headers and footers, and contact details in the body. The output follows that, and the book's rules: every PV claim carries its scope, every system term is scoped, and dates are month and year from your master timeline. It cannot tell whether a line is true. You can.</div>
+    <div class="panel"><h3>Contact and target</h3><div class="fields">${inp('c.name','Full name',R.c.name)}${inp('c.cred','Credentials (e.g. PharmD, RN, MSN)',R.c.cred)}${inp('c.city','City, state or region',R.c.city)}${inp('c.phone','Phone',R.c.phone)}${inp('c.email','Email',R.c.email)}${inp('c.link','LinkedIn URL',R.c.link)}${inp('c.target','Target role (exact title family)',R.c.target,{h:'Use the title from the posting you decoded.'})}${inp('c.extra','Availability, shift or work authorization (only if you choose to state it)',R.c.extra)}</div></div>
+    <div class="panel"><h3>Summary</h3><div class="fields">${inp('opts.summaryHead','Heading',R.opts.summaryHead,{sel:['Summary','Profile','Professional Summary']})}${inp('summary','Three or four lines: current title and setting, your closest evidence to the posting\'s main deliverable with its scope, and the role you want',R.summary,{area:1,rows:4,w:1,ph:'No objective statement and no soft-skill list.'})}</div></div>
+    <div class="panel"><h3>Experience</h3><p class="small muted">Newest first. One bullet per line: action, object, scope, and who owned the decision. ${tl.length?`<button id="bimp">Import ${tl.length} period(s) from your master timeline</button>`:'Fill your <a href="#timeline">master timeline</a> first and you can import its dates here.'}</p>`;
+    R.exp.forEach((e,i)=>{h+=`<div class="panel row-panel"><div class="rowhead"><span class="rt">${esc(e.title||'Role '+(i+1))}</span><button data-up="exp.${i}" class="del" style="color:var(--ink2)">Move up</button><button class="del" data-rm="exp.${i}">Delete</button></div><div class="fields">${inp(`exp.${i}.title`,'Title as on your records',e.title||'')}${inp(`exp.${i}.payroll`,'Payroll title, if different',e.payroll||'')}${inp(`exp.${i}.emp`,'Employer of record (or client, if placed via an agency)',e.emp||'')}${inp(`exp.${i}.via`,'Agency, if placed through one',e.via||'',{h:'Shown as "Contract via [agency], placed at [client]".'})}${inp(`exp.${i}.loc`,'Location and arrangement',e.loc||'')}${inp(`exp.${i}.status`,'Status',e.status||'',{sel:['','Permanent','Contract','Fixed-term','Assignment','Part-time']})}${inp(`exp.${i}.from`,'From',e.from||'',{type:'month'})}${inp(`exp.${i}.to`,'To',e.to||'',{type:'month'})}${inp(`exp.${i}.now`,'Current role',e.now,{chk:1})}${inp(`exp.${i}.bullets`,'Bullets (one per line)',e.bullets||'',{area:1,rows:5,w:1,ph:'Processed initial and follow-up postmarketing ICSRs in Argus Safety (production): triage, MedDRA coding, narratives.'})}</div></div>`;});
+    h+=`<div class="toolbar"><button id="badd-exp">Add a role</button></div></div>
+    <div class="panel"><h3>Training and work samples</h3><div class="fields">${inp('opts.sampleHead','Heading',R.opts.sampleHead,{sel:['Training and Work Samples','Training','Projects and Training']})}</div><p class="small muted">Courses, simulated cases and academic projects. Pick the scope and the builder adds the label to the line if you have not written it.</p>`;
+    R.samples.forEach((s,i)=>{h+=`<div class="fields" style="margin-bottom:.6em">${inp(`samples.${i}.text`,'Line '+(i+1),s.text||'',{w:1,ph:'Simulated literature screening sample (Nov 2026): screened 25 public abstracts; reviewed by a practicing PV associate.'})}${inp(`samples.${i}.scope`,'Scope',s.scope||'',{sel:SCOPES})}<div><label>&nbsp;</label><button class="del" data-rm="samples.${i}">Delete</button></div></div>`;});
+    h+=`<div class="toolbar"><button id="badd-samples">Add a line</button></div></div>
+    <div class="panel"><h3>Education</h3>${inp('opts.eduFirst','Put Education before Experience (graduates and freshers)',R.opts.eduFirst,{chk:1})}`;
+    R.edu.forEach((e,i)=>{h+=`<div class="fields" style="margin:.6em 0">${inp(`edu.${i}.deg`,'Degree and subject',e.deg||'')}${inp(`edu.${i}.inst`,'Institution',e.inst||'')}${inp(`edu.${i}.loc`,'City',e.loc||'')}${inp(`edu.${i}.from`,'From (optional)',e.from||'',{type:'month'})}${inp(`edu.${i}.to`,'To',e.to||'',{type:'month'})}${inp(`edu.${i}.score`,'Score, only if the region expects it',e.score||'')}<div><label>&nbsp;</label><button class="del" data-rm="edu.${i}">Delete</button></div></div>`;});
+    h+=`<div class="toolbar"><button id="badd-edu">Add education</button></div></div>
+    <div class="panel"><h3>Licensure and certification</h3><div class="fields">${inp('lic','One per line: license or certificate, jurisdiction, status, date',R.lic,{area:1,rows:3,w:1,ph:'Registered Pharmacist, Ohio Board of Pharmacy, active'})}</div></div>
+    <div class="panel"><h3>Skills</h3><p class="small muted">About five to eight you can defend. A system or standard gets its scope here and must also appear in a bullet that shows how you used it.</p>`;
+    R.skills.forEach((s,i)=>{h+=`<div class="fields" style="margin-bottom:.6em">${inp(`skills.${i}.text`,'Skill '+(i+1),s.text||'',{w:1})}${inp(`skills.${i}.scope`,'Scope (for systems and standards)',s.scope||'',{sel:SCOPES})}<div><label>&nbsp;</label><button class="del" data-rm="skills.${i}">Delete</button></div></div>`;});
+    h+=`<div class="toolbar"><button id="badd-skills">Add a skill</button></div><div class="fields" style="margin-top:.8em">${inp('lang','Languages (optional)',R.lang,{w:1})}</div></div>
+    <div class="panel"><h3>Keyword match (optional)</h3><p class="small muted">Paste the posting. The builder lists the PV terms and repeated phrases it finds, and which your résumé already uses. Add a missing term only where it is true, in a line that shows its scope. Repeating keywords does not add evidence, and recruiters read what the system ranks.</p>${inp('posting','Job posting text',R.posting,{area:1,rows:6,w:1})}<div id="bkw"></div></div>
+    <div id="bchecks"></div>
+    <div class="panel"><h3>Preview</h3><div class="toolbar noprint"><button class="primary" id="bdocx">Download Word (.docx)</button><button id="btxt">Download plain text</button><button id="bpdf">Save as PDF (print)</button><button id="bcopy">Copy text</button><button id="bcheck">Send to the résumé line checker</button><button id="bclear">Start over</button></div><div id="bmsg" class="small"></div><div id="bprev" style="margin-top:1em;background:#fff;color:#111;border:1px solid var(--line);padding:28px 30px;font-family:Calibri,Carlito,Arial,sans-serif;font-size:14px;line-height:1.4;max-width:820px"></div></div>`+toolFooter(tool);
+    v.innerHTML=h;wire();refresh();};
+  const getP=(path)=>path.split('.').reduce((o,k)=>o==null?o:o[k],R);
+  const setP=(path,val)=>{const k=path.split('.');let o=R;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=val;};
+  const wire=()=>{
+    v.querySelectorAll('[data-b]').forEach(el=>{const ev=el.tagName==='SELECT'||el.type==='checkbox'||el.type==='month'?'change':'input';el.addEventListener(ev,()=>{setP(el.dataset.b,el.type==='checkbox'?el.checked:el.value);sv();if(el.dataset.b==='opts.eduFirst'||/\.title$/.test(el.dataset.b)&&el.closest('.row-panel')){const rt=el.closest('.row-panel');if(rt)rt.querySelector('.rt').textContent=el.value||'Role';}refresh();});});
+    ['exp','samples','edu','skills'].forEach(k=>{const b=$('#badd-'+k);if(b)b.onclick=()=>{R[k].push({});sv();draw();};});
+    v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!confirmInline(b))return;const [k,i]=b.dataset.rm.split('.');R[k].splice(+i,1);sv();draw();});
+    v.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up.split('.')[1];if(i>0){[R.exp[i-1],R.exp[i]]=[R.exp[i],R.exp[i-1]];sv();draw();}});
+    const imp=$('#bimp');if(imp)imp.onclick=()=>{const tl=(load('timeline',{rows:[]}).rows||[]).filter(r=>r.from&&!/Study|Career break/.test(r.status||'')).sort((a,b)=>(b.now?'9999':b.to||b.from).localeCompare(a.now?'9999':a.to||a.from));
+      const have=new Set(R.exp.map(e=>(e.emp||'')+'|'+(e.from||'')));const add=tl.filter(r=>!have.has((r.client||r.emp||'')+'|'+r.from)&&!have.has((r.emp||'')+'|'+r.from)).map(r=>({title:r.title||'',emp:r.client||r.emp||'',via:r.client?r.emp:'',from:r.from,to:r.to||'',now:!!r.now,status:r.status||'',bullets:r.deliv?r.deliv:''}));
+      R.exp=R.exp.filter(e=>e.title||e.emp||e.bullets).concat(add);if(!R.exp.length)R.exp=[{}];sv();draw();$('#bmsg')&&($('#bmsg').textContent='');};
+    const fname=ext=>((R.c.name||'Resume').trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'Resume')+'-Resume.'+ext;
+    $('#bdocx').onclick=()=>{const b=resumeDocx(resumeLines(R));const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname('docx');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);$('#bmsg').textContent='Saved as '+fname('docx')+'. Open it in Word and check it before you send it.';};
+    $('#btxt').onclick=()=>download(fname('txt'),resumeText(resumeLines(R)),'text/plain');
+    $('#bcopy').onclick=()=>{const t=resumeText(resumeLines(R));(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#bmsg').textContent='Copied. Paste it into application forms that ask for plain text.';},()=>{$('#bmsg').textContent='Copy was blocked by the browser. Use Download plain text instead.';});};
+    $('#bpdf').onclick=()=>{const w=window.open('','_blank');if(!w){$('#bmsg').textContent='Pop-ups are blocked. Allow them for this site, or download Word and save as PDF from there.';return;}
+      w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(fname('pdf').replace(/\.pdf$/,''))}</title><style>@page{size:letter;margin:0.7in 0.75in}body{font-family:Calibri,Carlito,Arial,sans-serif;font-size:10.5pt;line-height:1.35;color:#000;margin:0}</style></head><body>${previewHTML(resumeLines(R))}<script>window.onload=()=>{window.print();}<\/script></body></html>`);w.document.close();};
+    $('#bcheck').onclick=()=>{const st=load('resume',{text:'',deliv:'',scores:{}});st.text=resumeText(resumeLines(R));save('resume',st);location.hash='resume';};
+    $('#bclear').onclick=e=>{if(!confirmInline(e.target))return;R=blankResume();sv();draw();};};
+  const previewHTML=L=>L.map(l=>{const t=esc(l.text);switch(l.type){case 'name':return `<div style="font-size:16pt;font-weight:700">${t}</div>`;case 'contact':return `<div style="font-size:9.5pt">${t}</div>`;case 'head':return `<div style="font-weight:700;text-transform:uppercase;border-bottom:1px solid #888;margin:12px 0 4px;font-size:11pt">${t}</div>`;case 'role':return `<div style="font-weight:700;margin-top:6px">${t}</div>`;case 'sub':return `<div>${t}</div>`;case 'b':return `<div style="padding-left:18px;text-indent:-12px">•&nbsp;&nbsp;${t}</div>`;default:return `<div style="margin-bottom:4px">${t}</div>`;}}).join('');
+  const refresh=()=>{const L=resumeLines(R);$('#bprev').innerHTML=L.length?previewHTML(L):'<span style="color:#777">Your résumé will appear here as you type.</span>';
+    const text=resumeText(L);const fl=[];
+    if(!R.c.email||!R.c.phone)fl.push(flag('warn','Add an email and phone in the body. Many systems do not read headers or footers, so the builder keeps contact details in the body.'));
+    if(/objective|seeking a (challenging|rewarding)/i.test(R.summary))fl.push(flag('bad','The summary reads as an objective. Lead with your closest evidence to the posting\'s main deliverable.'));
+    const E=R.exp.filter(e=>e.title||e.emp);
+    E.forEach((e,i)=>{const n=esc(e.title||'Role '+(i+1));if(!e.from||(!e.to&&!e.now))fl.push(flag('warn',`${n}: add month and year for start and end, matching your master timeline.`));if(e.from&&e.to&&e.to<e.from)fl.push(flag('bad',`${n}: the end date is before the start date.`));if(!(e.bullets||'').trim())fl.push(flag('warn',`${n}: no bullets yet.`));});
+    const terms=SYSTEM_TERMS.filter(s=>new RegExp('\\b'+s+'\\b','i').test(text));const scopeRe=/(production|simulat|fictional|training|sandbox|no production|supervis|reviewed by|checked by|course|practice)/i;
+    const bl=L.filter(l=>l.type==='b'||l.type==='p');
+    terms.forEach(tm=>{const re=new RegExp('\\b'+tm+'\\b','i');const ls=bl.filter(l=>re.test(l.text));if(!ls.some(l=>scopeRe.test(l.text)))fl.push(flag('bad',`<strong>${esc(tm)}</strong> has no scope anywhere. Say production, supervised, simulated, training environment or study, in a bullet or by picking a scope in Skills.`));});
+    const vague=bl.filter(l=>/\b(responsible for|involved in|handled|assisted (with|in)|worked on|helped( with)?|exposure to|participated in)\b/i.test(l.text));if(vague.length)fl.push(flag('warn',`${vague.length} line(s) hide the actor ("responsible for", "involved in", "handled"). Say what you did personally.`));
+    const words=text.split(/\s+/).filter(Boolean).length;if(words>1000)fl.push(flag('warn',`About ${words} words, roughly ${(words/475).toFixed(1)} pages. One to two pages is usual for a first PV role in the U.S.; follow regional norms elsewhere.`));
+    $('#bchecks').innerHTML=L.length>2?`<div class="panel"><h3>Checks</h3>${fl.join('')||flag('good','No automatic flags. Run the five checks in the <a href="#resume">résumé line checker</a> before you send it.')}</div>`:'';
+    const km=keywordMatch(R.posting,text);const k=$('#bkw');
+    if(!km){k.innerHTML='';}else if(!km.found.length&&!km.missing.length){k.innerHTML='<p class="small muted">No PV terms or repeated phrases found in the posting text.</p>';}
+    else{const tot=km.found.length+km.missing.length;k.innerHTML=`<div class="stats">${stat('Terms in posting',tot)}${stat('In your résumé',km.found.length)}${stat('Match',pct(km.found.length,tot))}</div><p class="small"><strong>Already in your résumé:</strong> ${km.found.map(t=>`<span class="hl">${esc(t)}</span>`).join(', ')||'none'}</p><p class="small"><strong>Not in your résumé:</strong> ${km.missing.map(esc).join(', ')||'none'}</p><p class="small muted">A high match is not the goal. A true line with its scope beats a keyword you cannot defend in a panel.</p>`;}};
+  draw();
+}
+
 /* Part 2: search */
 def({id:'tracker',grp:'Run your search as a system',ch:'Chapters 6 and 16',form:'A4',t:'Application tracker and 30-day review',
  d:'One row per application. Counts your funnel for any period, keeps silence separate from rejection, applies the silence rule, and lists follow-ups due.',

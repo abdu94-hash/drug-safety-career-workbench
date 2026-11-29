@@ -17,6 +17,7 @@ restore button on the home page). Nothing leaves the browser.
 | Choose a role | Posting decoder | Ch. 2, 4 · A1 | https://abdu94-hash.github.io/drug-safety-career-workbench/#decoder |
 | Build evidence | Evidence inventory | Ch. 4, 5, 7 · A2 | https://abdu94-hash.github.io/drug-safety-career-workbench/#evidence |
 | Build evidence | Résumé line checker (five checks out of ten) | Ch. 4, 5, 7 | https://abdu94-hash.github.io/drug-safety-career-workbench/#resume |
+| Build evidence | ATS résumé builder (Word, plain text and PDF; keyword match) | Ch. 4, 5, 7, 8 | https://abdu94-hash.github.io/drug-safety-career-workbench/#builder |
 | Build evidence | AI edit audit | Ch. 5 · A3 | https://abdu94-hash.github.io/drug-safety-career-workbench/#aiaudit |
 | Search | Application tracker and 30-day review | Ch. 6, 16 · A4 | https://abdu94-hash.github.io/drug-safety-career-workbench/#tracker |
 | Search | Weekly routine planner | Ch. 6 · A5 | https://abdu94-hash.github.io/drug-safety-career-workbench/#weekly |
@@ -34,6 +35,12 @@ restore button on the home page). Nothing leaves the browser.
 
 A link ending in `#tool` opens that tool directly (after a one-time educational-use notice, which the
 browser remembers). Every sheet exports to CSV and prints.
+
+The ATS résumé builder writes a plain, single-column résumé (standard headings, no tables, columns,
+images, headers or footers; contact details in the body) and generates the Word file in the browser
+with no library or upload. It imports dates from the master timeline, adds the book's scope labels to
+system terms and work samples, flags unscoped terms and hidden actors, and lists which terms from a
+pasted posting the résumé already uses.
 
 ## Downloads
 
