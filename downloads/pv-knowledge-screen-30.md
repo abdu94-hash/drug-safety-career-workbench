@@ -1,6 +1,6 @@
 # PV knowledge screen: full 30-item version
 
-Companion to *Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs*, chapter 12, Assessment 1. The book prints 16 of these items; this is the full set. Regulatory content is dated November 2026. Educational use only.
+Companion to *Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers*, chapter 12, Assessment 1. The book prints 16 of these items; this is the full set. Regulatory content is dated November 2026. Educational use only.
 
 **Time:** 30 minutes. Answer all 30 multiple-choice items with one best answer each, then the three short answers in three to six sentences each. Where a question names a jurisdiction or setting, answer for that setting only. Unanswered items score zero.
 

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drug Safety Career Workbench</title>
-<meta name="description" content="Free companion tools to Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs: posting decoder, résumé checker, application tracker with 30-day review, master timeline checker, the full 30-item PV knowledge screen, assessment and oral scorers. Educational use only. Nothing leaves your browser.">
+<meta name="description" content="Free companion tools to Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers: posting decoder, résumé checker, application tracker with 30-day review, master timeline checker, the full 30-item PV knowledge screen, assessment and oral scorers. Educational use only. Nothing leaves your browser.">
 <link rel="canonical" href="https://abdu94-hash.github.io/drug-safety-career-workbench/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drug Safety Career Workbench">
-<meta property="og:description" content="Companion tools to Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs. No install, no sign-in, nothing leaves your browser.">
+<meta property="og:description" content="Companion tools to Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers. No install, no sign-in, nothing leaves your browser.">
 <meta property="og:url" content="https://abdu94-hash.github.io/drug-safety-career-workbench/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -127,7 +127,7 @@ footer{border-top:1px solid var(--line);padding:1.4em 0 3em;font-size:.8rem;colo
 <div id="gate" class="gate" hidden>
   <div class="brand">Selim Medical Press</div>
   <h1>Drug Safety Career Workbench</h1>
-  <div class="sub">Companion tools to <em>Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs</em> by Dr. Hafez Selim, MD, PhD</div>
+  <div class="sub">Companion tools to <em>Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers</em> by Dr. Hafez Selim, MD, PhD</div>
   <div class="panel">
     <p><strong>Before you begin.</strong> These tools are the book's worksheets, trackers and self-scored assessments in a form you can fill in and keep. They organize your evidence and count what you enter. They do not decide for you.</p>
     <ul>
@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:1.4em 0 3em;font-size:.8rem;colo
 </div></header>
 <main><div class="wrap" id="view"></div></main>
 <footer><div class="wrap">
-  Companion to <em>Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs</em>, Dr. Hafez Selim, MD, PhD, Selim Medical Press.
+  Companion to <em>Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers</em>, Dr. Hafez Selim, MD, PhD, Selim Medical Press.
   Educational use only. Fictional examples. Personal views of the author only.
   Nothing you type leaves your browser. Corrections: <a href="https://github.com/abdu94-hash/drug-safety-career-workbench/issues">open an issue on GitHub</a>.
 </div></footer>
@@ -894,7 +894,7 @@ function renderScreen(tool){
 /* ---------- home, routing, backup ---------- */
 function home(){
   const groups=[];ORDER.forEach(id=>{const t=TOOLS[id];let g=groups.find(x=>x.n===t.grp);if(!g){g={n:t.grp,t:[]};groups.push(g);}g.t.push(t);});
-  $('#view').innerHTML=`<h1>Drug Safety Career Workbench</h1><p class="lede">Free companion tools to <em>Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs</em>. Each one is a worksheet, tracker or self-scored assessment from the book that you can fill in, check and keep. Editable Word and Excel versions are in the <a href="https://github.com/abdu94-hash/drug-safety-career-workbench/tree/main/downloads">downloads folder</a>.</p>
+  $('#view').innerHTML=`<h1>Drug Safety Career Workbench</h1><p class="lede">Free companion tools to <em>Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers</em>. Each one is a worksheet, tracker or self-scored assessment from the book that you can fill in, check and keep. Editable Word and Excel versions are in the <a href="https://github.com/abdu94-hash/drug-safety-career-workbench/tree/main/downloads">downloads folder</a>.</p>
   <div class="notice">What you type is saved only in this browser on this device. Use <strong>Back up everything</strong> regularly, and restore the file on another device. Keep patient details, case identifiers and confidential employer information out of every form.</div>
   ${groups.map(g=>`<div class="part">${esc(g.n)}</div><div class="cards">${g.t.map(t=>`<a class="card" href="#${t.id}"><div class="n">${esc(t.ch)}${t.form?' · '+esc(t.form):''}</div><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div></a>`).join('')}</div>`).join('')}
   <div class="part">Downloads</div><div class="cards">

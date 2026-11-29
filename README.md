@@ -1,6 +1,6 @@
 # Drug Safety Career Workbench
 
-Companion tools to *Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs*,
+Companion tools to *Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers*,
 Dr. Hafez Selim, MD, PhD, Selim Medical Press.
 
 **Live site:** https://abdu94-hash.github.io/drug-safety-career-workbench/

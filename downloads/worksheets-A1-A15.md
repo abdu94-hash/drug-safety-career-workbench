@@ -1,6 +1,6 @@
 # Worksheets A1 to A15
 
-Companion to *Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs* (Appendix A). Fillable online versions: https://abdu94-hash.github.io/drug-safety-career-workbench/
+Companion to *Hired in Drug Safety: The Résumé, Interview and Job Search Playbook for Pharmacovigilance Careers* (Appendix A). Fillable online versions: https://abdu94-hash.github.io/drug-safety-career-workbench/
 
 Blank versions of the forms used in the book. The chapters show filled examples for the six candidates. Add rows as you need them, work digitally if you prefer, and keep one dated copy of each version.
 
