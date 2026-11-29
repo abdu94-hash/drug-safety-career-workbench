@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug Safety Career Workbench</title>
+<meta name="description" content="Free companion tools to Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs: posting decoder, résumé checker, application tracker with 30-day review, master timeline checker, the full 30-item PV knowledge screen, assessment and oral scorers. Educational use only. Nothing leaves your browser.">
+<link rel="canonical" href="https://abdu94-hash.github.io/drug-safety-career-workbench/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drug Safety Career Workbench">
+<meta property="og:description" content="Companion tools to Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs. No install, no sign-in, nothing leaves your browser.">
+<meta property="og:url" content="https://abdu94-hash.github.io/drug-safety-career-workbench/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink:#1c2126; --ink2:#404b55; --muted:#6d7780;
+  --line:#d8d3c9; --line2:#ebe7df; --paper:#faf9f6; --card:#ffffff; --field:#ffffff;
+  --accent:#1f6f78; --accent2:#e6f1f2; --accent3:#c9e1e3;
+  --good:#2c7a4b; --goodbg:#e9f4ed; --bad:#b03a2e; --badbg:#fbecea;
+  --warnbg:#fdf7ea; --warnline:#c8a54a; --warnink:#6b5312;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8e6e1; --ink2:#c4c7c9; --muted:#9aa3aa;
+    --line:#3a4046; --line2:#2d3237; --paper:#161a1d; --card:#1e2327; --field:#14181b;
+    --accent:#5fb4bc; --accent2:#1d3134; --accent3:#2b4a4e;
+    --good:#5cbf84; --goodbg:#1b2e22; --bad:#e8786b; --badbg:#35201d;
+    --warnbg:#2b2618; --warnline:#8b7535; --warnink:#e3cf91;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8e6e1; --ink2:#c4c7c9; --muted:#9aa3aa;
+  --line:#3a4046; --line2:#2d3237; --paper:#161a1d; --card:#1e2327; --field:#14181b;
+  --accent:#5fb4bc; --accent2:#1d3134; --accent3:#2b4a4e;
+  --good:#5cbf84; --goodbg:#1b2e22; --bad:#e8786b; --badbg:#35201d;
+  --warnbg:#2b2618; --warnline:#8b7535; --warnink:#e3cf91;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0 0 .4em}
+h1{font-size:1.6rem} h2{font-size:1.4rem} h3{font-size:1.08rem;margin-top:1.4em}
+p{margin:0 0 .9em} a{color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.84rem}
+[hidden]{display:none !important}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;padding-top:.7em;padding-bottom:.7em}
+.brand{font-family:var(--serif);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sitename{font-family:var(--serif);font-weight:600;font-size:1.1rem;color:var(--ink);text-decoration:none}
+header.top nav{margin-left:auto;display:flex;gap:.5em;align-items:center;flex-wrap:wrap}
+select.jump{max-width:15rem}
+button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.42em .85em;cursor:pointer;min-height:36px}
+button:hover{background:var(--accent2);border-color:var(--accent3)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.del{color:var(--bad);font-size:.8rem;min-height:30px;padding:.2em .6em}
+input,select,textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:.4em .5em;width:100%;min-height:36px}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;margin:0 .45em 0 0;vertical-align:-3px;flex:0 0 auto}
+textarea{line-height:1.45;resize:vertical;min-height:4.2em}
+textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--accent3);outline-offset:1px}
+label{display:block;font-size:.84rem;color:var(--ink2);margin-bottom:.25em}
+label.inline{display:flex;align-items:flex-start;font-size:.92rem;color:var(--ink);margin:.25em 0}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.2em}
+main{padding:1.6em 0 4em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8em;margin-top:.6em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1em 1.05em;text-decoration:none;color:var(--ink);display:block}
+.card:hover{border-color:var(--accent);box-shadow:0 1px 0 var(--accent3)}
+.card .n{font-family:var(--serif);color:var(--accent);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.card .t{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:.15em 0 .3em}
+.card .d{font-size:.86rem;color:var(--ink2)}
+.part{font-family:var(--serif);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.8em 0 .2em;border-bottom:1px solid var(--line2);padding-bottom:.3em}
+.chap{font-family:var(--serif);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--ink2);max-width:72ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.1em 1.1em;margin:1em 0}
+.panel h3:first-child{margin-top:0}
+.row-panel{border-left:3px solid var(--accent3)}
+.rowhead{display:flex;align-items:center;gap:.6em;margin-bottom:.6em}
+.rowhead .rt{font-family:var(--serif);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.75em 1em}
+.fields .wide{grid-column:1/-1}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1em}
+.notice{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warnink);border-radius:5px;padding:.6em .8em;font-size:.86rem;margin:.6em 0}
+.flag{border-radius:5px;padding:.5em .75em;margin:.4em 0;font-size:.9rem;border:1px solid var(--line)}
+.flag.bad{background:var(--badbg);border-color:var(--bad)}
+.flag.good{background:var(--goodbg);border-color:var(--good)}
+.flag.warn{background:var(--warnbg);border-color:var(--warnline);color:var(--warnink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6em;margin:.6em 0}
+.stat{background:var(--paper);border:1px solid var(--line2);border-radius:5px;padding:.55em .7em}
+.stat .k{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-family:var(--serif);font-size:1.45rem;font-weight:600}
+table.t{border-collapse:collapse;width:100%;font-size:.88rem;margin:.6em 0}
+table.t th,table.t td{border-bottom:1px solid var(--line2);padding:.4em .5em;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--ink2);font-size:.8rem}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.count{font-size:.76rem;color:var(--muted);text-align:right}
+.count.over{color:var(--bad);font-weight:600}
+.q{border-top:1px solid var(--line2);padding:.9em 0}
+.q:first-child{border-top:0}
+.q .tag{font-size:.74rem;color:var(--muted);letter-spacing:.03em}
+.q .stem{font-weight:600;margin:.2em 0 .5em}
+.q label.inline{padding:.25em .4em;border-radius:4px}
+.q.done label.ok{background:var(--goodbg)}
+.q.done label.no{background:var(--badbg)}
+.why{font-size:.86rem;color:var(--ink2);margin-top:.4em;padding-left:.7em;border-left:2px solid var(--accent3)}
+.timer{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.sticky{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:.5em 0;margin:0 0 .6em;display:flex;gap:.8em;align-items:center;flex-wrap:wrap}
+.hl{background:var(--warnbg);border-radius:3px;padding:0 .15em}
+footer{border-top:1px solid var(--line);padding:1.4em 0 3em;font-size:.8rem;color:var(--muted)}
+.gate{max-width:760px;margin:0 auto;padding:5vh 16px 5rem}
+.gate h1{font-size:1.8rem;margin-bottom:.15em}
+.gate .sub{font-family:var(--serif);font-style:italic;color:var(--ink2);margin-bottom:1.6em}
+.gate ul{padding-left:1.2em;color:var(--ink2)} .gate li{margin-bottom:.5em}
+.ackbox{display:flex;gap:.6em;align-items:flex-start;background:var(--accent2);border:1px solid var(--accent3);border-radius:4px;padding:.8em .9em;margin:1.2em 0}
+.ackbox input{width:20px;height:20px;margin-top:.1em}
+.ackbox label{margin:0;font-size:.95rem;color:var(--ink)}
+.pn{display:flex;justify-content:space-between;gap:1em;margin-top:2em;flex-wrap:wrap}
+@media print{header.top nav,.toolbar,.pn,.gate,.noprint,footer,button.del{display:none !important} body{background:#fff;color:#000} .panel{break-inside:avoid;border-color:#999} textarea,input,select{border-color:#999}}
+@media (max-width:520px){h1{font-size:1.35rem} .stat .v{font-size:1.2rem} select.jump{max-width:11rem}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate" hidden>
+  <div class="brand">Selim Medical Press</div>
+  <h1>Drug Safety Career Workbench</h1>
+  <div class="sub">Companion tools to <em>Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs</em> by Dr. Hafez Selim, MD, PhD</div>
+  <div class="panel">
+    <p><strong>Before you begin.</strong> These tools are the book's worksheets, trackers and self-scored assessments in a form you can fill in and keep. They organize your evidence and count what you enter. They do not decide for you.</p>
+    <ul>
+      <li><strong>Educational use only.</strong> Not career, legal, immigration or medical advice. No tool here predicts whether you will get a job.</li>
+      <li><strong>Bands and thresholds are working rules from the book, not standards.</strong> No employer is known to use these numbers.</li>
+      <li><strong>Regulatory content is dated November 2026.</strong> Check the current text of any rule before you rely on it in an interview.</li>
+      <li><strong>Nothing leaves your browser.</strong> There is no sign-in and no tracking. What you type is saved only in this browser on this device, until you clear it. Use the backup button to keep a copy.</li>
+      <li><strong>Keep patient details, case identifiers and employer-confidential information out of every form.</strong></li>
+      <li>The views expressed are the author's personal views only and do not represent any current or former employer, client, institution, professional society or regulatory body.</li>
+    </ul>
+    <div class="ackbox"><input type="checkbox" id="ack"><label for="ack">I understand that this is an educational tool only.</label></div>
+    <button class="primary" id="begin" disabled>Begin</button>
+  </div>
+</div>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap">
+  <div><div class="brand">Selim Medical Press</div><a class="sitename" href="#">Drug Safety Career Workbench</a></div>
+  <nav class="noprint">
+    <select class="jump" id="jump" aria-label="Go to a tool"></select>
+    <button id="theme" title="Switch light or dark" aria-label="Switch light or dark">Light / dark</button>
+  </nav>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap">
+  Companion to <em>Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs</em>, Dr. Hafez Selim, MD, PhD, Selim Medical Press.
+  Educational use only. Fictional examples. Personal views of the author only.
+  Nothing you type leaves your browser. Corrections: <a href="https://github.com/abdu94-hash/drug-safety-career-workbench/issues">open an issue on GitHub</a>.
+</div></footer>
+</div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PFX='dscw:';
+const load=(k,d)=>{try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d;}catch(e){return d;}};
+const save=(k,v)=>{try{localStorage.setItem(PFX+k,JSON.stringify(v));}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const dnum=s=>{if(!s)return null;const t=Date.parse(s+(s.length===10?'T00:00:00Z':''));return isNaN(t)?null:t;};
+const days=(a,b)=>Math.round((dnum(b)-dnum(a))/864e5);
+const addDays=(s,n)=>new Date(dnum(s)+n*864e5).toISOString().slice(0,10);
+const addWorkDays=(s,n)=>{let t=dnum(s);while(n>0){t+=864e5;const w=new Date(t).getUTCDay();if(w!==0&&w!==6)n--;}return new Date(t).toISOString().slice(0,10);};
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
+function download(name,text,type){const b=new Blob([text],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c='';}else c+=ch;}if(c!==''||r.length){r.push(c);rows.push(r);}return rows.filter(x=>x.some(y=>y!==''));}
+function pickFile(accept,cb){const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(f);};i.click();}
+
+/* ---------- field rendering ---------- */
+function fieldHTML(f,val,path){
+  const id='f_'+path.replace(/[^a-z0-9]/gi,'_');
+  const w=f.w?' wide':'';
+  const lab=`<label for="${id}">${esc(f.l)}</label>`;
+  const hint=f.h?`<div class="hint">${esc(f.h)}</div>`:'';
+  const max=f.max?`<div class="count" data-count="${id}" data-max="${f.max}"></div>`:'';
+  const da=`id="${id}" data-path="${esc(path)}"`;
+  let inp;
+  switch(f.type){
+    case 'area': inp=`<textarea ${da} rows="${f.rows||3}">${esc(val)}</textarea>`;break;
+    case 'sel': case 'yn': {const o=f.type==='yn'?['','Y','N']:['',...f.o];inp=`<select ${da}>${o.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('')}</select>`;break;}
+    case 'chk': return `<div class="${w.trim()}"><label class="inline"><input type="checkbox" ${da}${val?' checked':''}>${esc(f.l)}</label>${hint}</div>`;
+    case 'date': inp=`<input type="date" ${da} value="${esc(val)}">`;break;
+    case 'month': inp=`<input type="month" ${da} value="${esc(val)}" placeholder="YYYY-MM">`;break;
+    case 'num': inp=`<input type="number" step="any" ${da} value="${esc(val)}">`;break;
+    default: inp=`<input type="text" ${da} value="${esc(val)}">`;
+  }
+  return `<div class="${w.trim()}">${lab}${inp}${max}${hint}</div>`;
+}
+function readVal(el){return el.type==='checkbox'?el.checked:el.value;}
+function updCounts(root){root.querySelectorAll('[data-count]').forEach(c=>{const el=document.getElementById(c.dataset.count);if(!el)return;const n=el.value.length,m=+c.dataset.max;c.textContent=n+' / '+m+' characters';c.classList.toggle('over',n>m);});}
+
+/* ---------- generic sheet engine ---------- */
+function sheet(tool){
+  const c=tool.cfg; const key=tool.id;
+  let st=load(key,null);
+  if(!st){st={head:{},rows:(c.seed?c.seed():[]).map(r=>Object.assign({},r))};if(!st.rows.length&&c.minRows)for(let i=0;i<c.minRows;i++)st.rows.push({});}
+  const v=$('#view');
+  function rowTitle(r,i){const t=c.rowTitle?c.rowTitle(r,i):'';return (c.rowLabel||'Row')+' '+(i+1)+(t?': '+t:'');}
+  function render(){
+    let h=toolHeader(tool);
+    if(c.pre)h+=c.pre(st);
+    if(c.head&&c.head.length)h+=`<div class="panel"><h3>${esc(c.headTitle||'About this sheet')}</h3><div class="fields">${c.head.map(f=>fieldHTML(f,st.head[f.k]||(f.type==='chk'?false:''),'head.'+f.k)).join('')}</div></div>`;
+    if(c.cols){
+      h+=`<h3>${esc(c.rowsTitle||'Rows')}</h3><div id="rows">`;
+      st.rows.forEach((r,i)=>{h+=`<div class="panel row-panel"><div class="rowhead"><span class="rt">${esc(rowTitle(r,i))}</span>${c.fixedRows?'':`<button class="del" data-del="${i}">Delete</button>`}</div><div class="fields">${c.cols.map(f=>fieldHTML(f,r[f.k]||(f.type==='chk'?false:''),'rows.'+i+'.'+f.k)).join('')}</div></div>`;});
+      h+=`</div>`;
+      h+=`<div class="toolbar">${c.fixedRows?'':`<button class="primary" id="add">Add ${esc((c.rowLabel||'row').toLowerCase())}</button>`}<button id="csv">Export CSV</button>${c.fixedRows?'':`<button id="imp">Import CSV</button>`}<button id="print">Print</button><button id="clear">Clear this sheet</button></div>`;
+    } else h+=`<div class="toolbar"><button id="print">Print</button><button id="clear">Clear this sheet</button></div>`;
+    if(c.summary)h+=`<div id="summary"></div>`;
+    h+=toolFooter(tool);
+    v.innerHTML=h; wire(); refresh();
+  }
+  function refresh(){ if(c.summary){$('#summary').innerHTML=c.summary(st);} updCounts(v); }
+  function wire(){
+    v.querySelectorAll('[data-path]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date'||el.type==='month'?'change':'input',()=>{
+      const p=el.dataset.path.split('.');const val=readVal(el);
+      if(p[0]==='head')st.head[p[1]]=val;else{st.rows[+p[1]][p[2]]=val;const rt=el.closest('.row-panel').querySelector('.rt');rt.textContent=rowTitle(st.rows[+p[1]],+p[1]);}
+      save(key,st);refresh();});});
+    v.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirmInline(b))return;st.rows.splice(+b.dataset.del,1);save(key,st);render();});
+    const add=$('#add');if(add)add.onclick=()=>{st.rows.push({});save(key,st);render();const ps=v.querySelectorAll('.row-panel');ps[ps.length-1].scrollIntoView({behavior:'smooth',block:'center'});};
+    const csv=$('#csv');if(csv)csv.onclick=()=>{const cols=c.cols;let t=cols.map(f=>csvCell(f.l)).join(',')+'\n';st.rows.forEach(r=>{t+=cols.map(f=>csvCell(f.type==='chk'?(r[f.k]?'Y':''):r[f.k])).join(',')+'\n';});download(key+'-'+today()+'.csv','\ufeff'+t,'text/csv');};
+    const imp=$('#imp');if(imp)imp.onclick=()=>pickFile('.csv,text/csv',txt=>{const rows=parseCSV(txt.replace(/^\ufeff/,''));if(rows.length<2)return;const hd=rows[0].map(s=>s.trim().toLowerCase());const map=hd.map(hh=>c.cols.find(f=>f.l.toLowerCase()===hh||f.k.toLowerCase()===hh));rows.slice(1).forEach(r=>{const o={};r.forEach((val,j)=>{const f=map[j];if(f)o[f.k]=f.type==='chk'?/^(y|yes|true|1)$/i.test(val):val;});st.rows.push(o);});save(key,st);render();});
+    $('#print').onclick=()=>window.print();
+    $('#clear').onclick=e=>{if(!confirmInline(e.target))return;localStorage.removeItem(PFX+key);st=null;sheet(tool);};
+    if(c.wire)c.wire(st,()=>{save(key,st);render();});
+  }
+  render();
+}
+function confirmInline(b){if(b.dataset.armed){return true;}b.dataset.armed='1';const t=b.textContent;b.textContent='Click again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t;}},3000);return false;}
+function toolHeader(t){return `<div class="chap">${esc(t.ch)}${t.form?' · Form '+esc(t.form):''}</div><h1>${esc(t.t)}</h1><p class="lede">${t.intro||esc(t.d)}</p>`;}
+function toolFooter(t){const i=ORDER.indexOf(t.id);const p=TOOLS[ORDER[i-1]],n=TOOLS[ORDER[i+1]];return `<div class="pn noprint"><span>${p?`<a href="#${p.id}">← ${esc(p.t)}</a>`:''}</span><a href="#">All tools</a><span>${n?`<a href="#${n.id}">${esc(n.t)} →</a>`:''}</span></div>`;}
+const flag=(cls,html)=>`<div class="flag ${cls}">${html}</div>`;
+const stat=(k,v)=>`<div class="stat"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
+
+/* ---------- tool definitions ---------- */
+const EMP=['Sponsor','CRO','PV service provider','FSP','Agency','Other'];
+const STAGES=['Saved','Applied','Response','Screen','Panel or exercise','Final','Offer'];
+const OUTCOMES=['Open','Silence','Rejection','Withdrawn','Offer'];
+const SYSTEM_TERMS=['Argus','ARISg','ArisG','Vault Safety','Veeva','LSMV','LifeSphere','Empirica','MedDRA','WHODrug','E2B','EudraVigilance','FAERS','VigiBase','Rave','EDC','Spotfire','SAS','Signal detection'];
+
+const TOOLS={};const ORDER=[];
+function def(t){TOOLS[t.id]=t;ORDER.push(t.id);}
+
+/* Part 1: target and résumé */
+def({id:'decoder',grp:'Choose a role and build your evidence',ch:'Chapters 2 and 4',form:'A1',t:'Posting decoder',
+ d:'Paste a job posting, split it into items, mark knockouts, and match each item to your evidence. Ends with apply, verify, or drop.',
+ kind:'sheet',cfg:{
+  pre:()=>`<div class="panel noprint"><h3>Paste the posting</h3><p class="small muted">Paste the requirements and duties. Each line or bullet becomes a row you can edit. The tool guesses the type from wording such as "must", "required", "preferred" or "eligible to work". Check every guess.</p><textarea id="paste" rows="6" class="mono" placeholder="Paste posting text here"></textarea><div class="toolbar"><button class="primary" id="split">Split into rows</button></div><div id="terms"></div></div>`,
+  headTitle:'The posting',
+  head:[{k:'employer',l:'Employer'},{k:'etype',l:'Employer type',type:'sel',o:EMP},{k:'title',l:'Role title as posted'},{k:'req',l:'Requisition ID'},{k:'date',l:'Date read',type:'date'},{k:'loc',l:'Location and work arrangement'},{k:'elig',l:'Eligibility wording (quote it exactly)',type:'area',w:1,rows:2},{k:'deliv',l:'Main deliverable in one line',w:1},{k:'owner',l:'Who owns the decision'}],
+  rowsTitle:'Posting items and your evidence',rowLabel:'Item',rowTitle:r=>(r.item||'').slice(0,70),
+  cols:[{k:'item',l:'Posting item (exact words)',type:'area',w:1,rows:2},{k:'type',l:'Type',type:'sel',o:['Knockout','Required','Preferred']},{k:'ev',l:'My evidence (action, object, scope)',type:'area',w:1,rows:2},{k:'cls',l:'Class',type:'sel',o:['Direct','Transferable','Gap']},{k:'kind',l:'Kind of work',type:'sel',o:['P: production','S: supervised or delegated','Sim: simulation','O: study or observation']},{k:'verify',l:'What I would verify with the recruiter',w:1}],
+  wire:(st,rerender)=>{
+    const p=$('#paste');
+    const showTerms=()=>{const t=p.value;const found=SYSTEM_TERMS.filter(s=>new RegExp('\\b'+s.replace(/[()]/g,'\\$&')+'\\b','i').test(t));$('#terms').innerHTML=found.length?`<p class="small">Systems and standards named: ${found.map(f=>`<span class="hl">${esc(f)}</span>`).join(', ')}. Each one needs a scoped line on your résumé, or an honest gap.</p>`:'';};
+    p.oninput=showTerms;
+    $('#split').onclick=()=>{const lines=p.value.split(/\n|•|·|▪|(?:^|\s)[-*]\s/).map(s=>s.replace(/^\s*[\d.)\-–•*]+\s*/,'').trim()).filter(s=>s.length>12);
+      lines.forEach(s=>{let type='Required';if(/\b(authori[sz]ed to work|work authori[sz]ation|eligib|right to work|visa|sponsorship|work permit|licen[cs]e|located in|based in|must reside|relocat|security clearance|night shift|rotational shift)/i.test(s))type='Knockout';else if(/\b(prefer|desirabl|nice to have|is a plus|an advantage|bonus|ideally)/i.test(s))type='Preferred';st.rows.push({item:s,type});});
+      rerender();};
+  },
+  summary:st=>{
+    const R=st.rows.filter(r=>r.item);if(!R.length)return '';
+    const ko=R.filter(r=>r.type==='Knockout'),koGap=ko.filter(r=>r.cls==='Gap'),koNo=ko.filter(r=>!r.cls||!r.ev);
+    const req=R.filter(r=>r.type==='Required'),reqGap=req.filter(r=>r.cls==='Gap');
+    const simDirect=R.filter(r=>r.cls==='Direct'&&/^(Sim|O)/.test(r.kind||''));
+    const directNoKind=R.filter(r=>r.cls==='Direct'&&!r.kind);
+    let h=`<div class="panel"><h3>Decision</h3><div class="stats">${stat('Items',R.length)}${stat('Knockouts',ko.length)}${stat('Direct',R.filter(r=>r.cls==='Direct').length)}${stat('Transferable',R.filter(r=>r.cls==='Transferable').length)}${stat('Gaps',R.filter(r=>r.cls==='Gap').length)}</div>`;
+    if(koGap.length)h+=flag('bad',`<strong>Drop, or verify first.</strong> You have a gap on a knockout item: ${koGap.map(r=>'“'+esc(r.item.slice(0,80))+'”').join('; ')}. Apply only if the recruiter confirms this requirement is not binding.`);
+    else if(koNo.length)h+=flag('warn',`<strong>Not decided yet.</strong> ${koNo.length} knockout item(s) have no evidence or class. Every knockout row needs an answer before you decide.`);
+    else if(reqGap.length>Math.max(1,req.length/3))h+=flag('warn',`<strong>Apply after verifying.</strong> No knockout gaps, but ${reqGap.length} of ${req.length} required items are gaps. Ask the recruiter which ones are trained on the job, or look one level lower.`);
+    else if(ko.length||req.length)h+=flag('good',`<strong>Apply.</strong> No knockout gaps, and most required items have evidence. Tailor the top third of your résumé to the main deliverable${st.head.deliv?': “'+esc(st.head.deliv)+'”':''}.`);
+    if(simDirect.length)h+=flag('bad',`${simDirect.length} row(s) are classed as <em>direct</em> but the work was a simulation or study. A simulation is evidence of practice, not production. Class it as transferable and label it "simulated" on the résumé.`);
+    if(directNoKind.length)h+=flag('warn',`${directNoKind.length} direct row(s) do not say what kind of work it was (production, supervised, simulation, study).`);
+    if(!st.head.elig)h+=flag('warn','Quote the eligibility wording exactly. Fast rejections often come from authorization, location, license or shift requirements.');
+    h+=`<p class="small muted">Quality check from the book: every knockout row has an answer; every "direct" row names a record you could point to; no row claims production work that was a simulation.</p></div>`;
+    return h;}
+ }});
+
+def({id:'evidence',grp:'Choose a role and build your evidence',ch:'Chapters 4, 5 and 7',form:'A2',t:'Evidence inventory',
+ d:'One row per claim you might put on a résumé or say in an interview: what you did, what you owned, and who can verify it.',
+ kind:'sheet',cfg:{rowLabel:'Claim',rowTitle:r=>(r.claim||'').slice(0,70),rowsTitle:'Claims',
+  cols:[{k:'claim',l:'Claim (draft résumé line)',type:'area',w:1,rows:2},{k:'act',l:'Action and object'},{k:'own',l:'My ownership',type:'sel',o:['Did','Drafted','Owned','Approved','Supported']},{k:'scope',l:'Scope label',type:'sel',o:['Production','Supervised or delegated','Simulated','Training environment','Study and observation']},{k:'res',l:'Result or scope (only if accurate and shareable)',w:1},{k:'rec',l:'Record and who can verify it',w:1},{k:'share',l:'Shareable?',type:'yn'}],
+  summary:st=>{const R=st.rows.filter(r=>r.claim);if(!R.length)return '';const noRec=R.filter(r=>!r.rec);const notShare=R.filter(r=>r.share==='N');const vague=R.filter(r=>/\b(handled|managed|involved in|responsible for|assisted|exposure to)\b/i.test(r.claim));
+   let h=`<div class="panel"><h3>Check</h3><div class="stats">${stat('Claims',R.length)}${stat('With a record',R.length-noRec.length)}${stat('Not shareable',notShare.length)}</div>`;
+   if(noRec.length)h+=flag('bad',`${noRec.length} claim(s) have no record and no person who could confirm them. Find the evidence or remove the claim.`);
+   if(notShare.length)h+=flag('warn',`${notShare.length} claim(s) are not shareable. Describe them at the level of process, without confidential detail.`);
+   if(vague.length)h+=flag('warn',`${vague.length} claim(s) use a verb that hides the actor ("handled", "managed", "involved in"). Say what you did personally.`);
+   const sim=R.filter(r=>/Simulated|Training/.test(r.scope||'')&&!/simulat|fictional|training|sandbox|no production/i.test(r.claim));
+   if(sim.length)h+=flag('bad',`${sim.length} simulated or training claim(s) do not say so in the line itself. Add "simulated" or "training environment, no production access".`);
+   h+=`<p class="small muted">Read each claim aloud and ask the panel follow-up: "What did you do personally?" If the answer changes the claim, rewrite the claim.</p></div>`;return h;}
+ }});
+
+def({id:'resume',grp:'Choose a role and build your evidence',ch:'Chapters 4, 5 and 7',t:'Résumé line checker',
+ d:'Paste your résumé text. It flags hidden actors, unscoped system terms, year-only dates, soft-skill filler and personal data, then you score the five checks out of ten.',
+ kind:'custom',render:renderResume});
+
+def({id:'aiaudit',grp:'Choose a role and build your evidence',ch:'Chapter 5',form:'A3',t:'AI edit audit',
+ d:'Log every line an AI tool touched before you submit: the suggestion, whether you kept it, and the evidence behind the final line.',
+ kind:'sheet',cfg:{rowLabel:'Line',rowTitle:r=>(r.orig||'').slice(0,60),
+  pre:()=>`<div class="notice">Do not paste case details, patient information or employer-confidential data into any AI tool. Delete any accepted line that adds a task, system, number or title you cannot verify, or uses wording you would not say in conversation.</div>`,
+  head:[{k:'noconf',l:'I confirm no case details, patient information or employer-confidential data was pasted into the tool',type:'chk',w:1}],headTitle:'Confirmation',
+  cols:[{k:'orig',l:'Original line (mine)',type:'area',w:1,rows:2},{k:'ai',l:'AI suggestion',type:'area',w:1,rows:2},{k:'acc',l:'Accepted?',type:'sel',o:['Y','N','Edited']},{k:'src',l:'Evidence source for the final line'},{k:'fu',l:'Interview follow-up I can answer',w:1},{k:'q1',l:'I did this',type:'chk'},{k:'q2',l:'I know where the record is',type:'chk'},{k:'q3',l:'I know who owned the decision',type:'chk'}],
+  summary:st=>{const R=st.rows.filter(r=>r.orig||r.ai);if(!R.length)return '';const kept=R.filter(r=>r.acc==='Y'||r.acc==='Edited');const fail=kept.filter(r=>!(r.q1&&r.q2&&r.q3)||!r.src);
+   let h=`<div class="panel"><h3>Check</h3><div class="stats">${stat('Lines logged',R.length)}${stat('Kept',kept.length)}${stat('Failing a check',fail.length)}</div>`;
+   if(!st.head.noconf)h+=flag('warn','Tick the confirmation that nothing confidential went into the tool.');
+   if(fail.length)h+=flag('bad',`${fail.length} kept line(s) fail one of the three questions or have no evidence source. Delete or rewrite them before you submit.`);else if(kept.length)h+=flag('good','Every kept line passes the three questions and has an evidence source.');
+   return h+'</div>';}
+ }});
+
+/* Part 2: search */
+def({id:'tracker',grp:'Run your search as a system',ch:'Chapters 6 and 16',form:'A4',t:'Application tracker and 30-day review',
+ d:'One row per application. Counts your funnel for any period, keeps silence separate from rejection, applies the silence rule, and lists follow-ups due.',
+ kind:'sheet',cfg:{
+  headTitle:'Review period and the variable under test',
+  head:[{k:'from',l:'Review period from',type:'date',h:'Leave blank for the last 30 days'},{k:'to',l:'Review period to',type:'date'},{k:'variable',l:'The one change I am testing',w:1},{k:'since',l:'Date I started that change',type:'date'}],
+  rowsTitle:'Applications',rowLabel:'Application',rowTitle:r=>[r.employer,r.title,r.req].filter(Boolean).join(' · ').slice(0,80),
+  cols:[{k:'employer',l:'Employer'},{k:'etype',l:'Employer type',type:'sel',o:EMP},{k:'title',l:'Role title and level'},{k:'req',l:'Requisition ID',h:'Or write "unverified"'},{k:'loc',l:'Location and arrangement'},{k:'found',l:'Date found',type:'date'},{k:'applied',l:'Date applied',type:'date'},{k:'source',l:'Source',type:'sel',o:['Careers site','Job board','LinkedIn','Agency','Referral','Outreach','Walk-in drive','Other']},{k:'decoded',l:'Posting decoded?',type:'yn'},{k:'ko',l:'Knockout gaps'},{k:'ver',l:'Résumé version'},{k:'note',l:'Note sent?',type:'yn'},{k:'stage',l:'Furthest stage reached',type:'sel',o:STAGES},{k:'resp',l:'Date of first human response',type:'date'},{k:'screen',l:'Screen date',type:'date'},{k:'panel',l:'Panel or exercise date',type:'date'},{k:'outcome',l:'Outcome',type:'sel',o:OUTCOMES},{k:'auto',l:'Automated rejection?',type:'yn'},{k:'fb',l:'Feedback received, verbatim',type:'area',w:1,rows:2},{k:'var',l:'Variable under test'},{k:'fu',l:'Follow-up date',type:'date'}],
+  summary:renderTrackerSummary}});
+
+def({id:'weekly',grp:'Run your search as a system',ch:'Chapter 6',form:'A5',t:'Weekly routine planner',
+ d:'Plan a week of blocks against a fixed quota, tick what you did, and write one sentence on what you changed.',
+ kind:'sheet',cfg:{fixedRows:1,rowLabel:'Day',rowTitle:r=>r.day||'',
+  seed:()=>[['Monday','Alerts and shortlist; decode postings; drop knockout gaps'],['Tuesday','Tailor and send'],['Wednesday','Tailor and send; outreach (information first)'],['Thursday','Tailor and send; follow-ups under the silence rules'],['Friday','One simulated case; one STAR story revised; one screen answer aloud; tracker update'],['Weekend','Optional longer block, or rest']].map(([day,task])=>({day,task})),
+  head:[{k:'week',l:'Week number',type:'num'},{k:'hours',l:'Hours planned',type:'num'},{k:'quota',l:'Tailored applications planned',type:'num'},{k:'off',l:'Day off (no job sites)'},{k:'used',l:'Hours used',type:'num'},{k:'sent',l:'Applications sent',type:'num'},{k:'dec',l:'All decoded first?',type:'yn'},{k:'change',l:'One sentence on what I changed this week',w:1}],headTitle:'The week',
+  cols:[{k:'day',l:'Day'},{k:'block',l:'Block and time'},{k:'task',l:'Planned task',type:'area',w:1,rows:2},{k:'done',l:'Done',type:'chk'},{k:'out',l:'Output (count or item)'}],
+  summary:st=>{const H=st.head;const done=st.rows.filter(r=>r.done).length;let h=`<div class="panel"><h3>This week</h3><div class="stats">${stat('Blocks done',done+' / '+st.rows.length)}${stat('Applications',(H.sent||0)+' / '+(H.quota||'–'))}${stat('Hours',(H.used||0)+' / '+(H.hours||'–'))}</div>`;
+   if(H.quota&&H.sent&&+H.sent>+H.quota*1.5)h+=flag('warn','You sent well above your quota. Volume and tailoring pull against each other: check that every application was decoded first.');
+   if(H.dec==='N')h+=flag('warn','Some applications were not decoded first. The tracker can only teach you something about decoded, targeted applications.');
+   if(H.hours&&H.used&&+H.used>+H.hours*1.3)h+=flag('warn','You worked well over your planned hours. The book treats pacing as part of the system: keep the day off.');
+   return h+'</div>';}
+ }});
+
+def({id:'contacts',grp:'Run your search as a system',ch:'Chapter 6',form:'A6',t:'Contact tracker',
+ d:'Information-first outreach: who you contacted, through which channel, and when the one follow-up is due before you stop.',
+ kind:'sheet',cfg:{rowLabel:'Contact',rowTitle:r=>[r.name,r.role].filter(Boolean).join(' · '),
+  cols:[{k:'name',l:'Name'},{k:'role',l:'Current role and employer'},{k:'how',l:'How I know them or where I found them (source link)',w:1},{k:'first',l:'First contact date',type:'date'},{k:'chan',l:'Channel',type:'sel',o:['LinkedIn','Email','Alumni network','Society or event','Other']},{k:'msgv',l:'Message version'},{k:'reply',l:'Reply date',type:'date'},{k:'call',l:'Call date',type:'date'},{k:'fusent',l:'Follow-up sent date',type:'date'},{k:'learned',l:'Key points learned; resource or name suggested',type:'area',w:1,rows:2},{k:'thanks',l:'Thank-you date',type:'date'},{k:'rolediscussed',l:'Role discussed (title, requisition ID)'},{k:'ref',l:'Referral asked?',type:'yn'},{k:'outcome',l:'Outcome'},{k:'stop',l:'Stop flag (no reply, do not contact)',type:'chk'},{k:'offer',l:'What I can offer back'}],
+  summary:st=>{const R=st.rows.filter(r=>r.name);if(!R.length)return '';const t=today();const due=[],stop=[],thank=[];
+   R.forEach(r=>{if(r.stop||r.reply)return;if(r.fusent&&days(r.fusent,t)>=14)stop.push(r);else if(!r.fusent&&r.first&&days(r.first,t)>=14)due.push(r);});
+   R.forEach(r=>{if(r.call&&!r.thanks)thank.push(r);});
+   const names=a=>a.map(r=>esc(r.name)).join(', ');
+   let h=`<div class="panel"><h3>Today</h3><div class="stats">${stat('Contacts',R.length)}${stat('Replied',R.filter(r=>r.reply).length)}${stat('Calls',R.filter(r=>r.call).length)}</div>`;
+   if(due.length)h+=flag('warn',`One follow-up due (two weeks, no reply): ${names(due)}.`);
+   if(stop.length)h+=flag('bad',`Stop: you followed up and two more weeks passed with no reply. Tick the stop flag for ${names(stop)}.`);
+   if(thank.length)h+=flag('warn',`Send a thank-you the same day: ${names(thank)}.`);
+   const askedEarly=R.filter(r=>r.ref==='Y'&&!r.call);if(askedEarly.length)h+=flag('warn',`You asked for a referral before any conversation with ${names(askedEarly)}. The book's rule is information first.`);
+   if(!due.length&&!stop.length&&!thank.length)h+=flag('good','Nothing due today.');
+   return h+'<p class="small muted">Rule: one follow-up after about two weeks of no reply, then stop. Never message one person through two channels at once.</p></div>';}
+ }});
+
+def({id:'agency',grp:'Run your search as a system',ch:'Chapter 6',form:'A7',t:'Agency submission log',
+ d:'One row per requisition. Records consent and scope, warns about duplicate submissions and roles you already applied to directly, and tracks the agency silence rule.',
+ kind:'sheet',cfg:{rowLabel:'Submission',rowTitle:r=>[r.firm,r.client,r.req].filter(Boolean).join(' · '),
+  cols:[{k:'rec',l:'Recruiter name'},{k:'firm',l:'Firm'},{k:'dom',l:'Email domain'},{k:'phone',l:'Phone verified?',type:'yn'},{k:'atype',l:'Agency type',type:'sel',o:['Internal','Retained','Contingency','Staffing','FSP','RPO','Offshore sourcer','Unknown']},{k:'client',l:'Client or employer of record'},{k:'req',l:'Requisition number or link'},{k:'title',l:'Title as posted'},{k:'pay',l:'Pay or rate and basis (W-2, 1099, C2C, annual, hourly)',w:1},{k:'dur',l:'Duration, conversion, on-site days and location',w:1},{k:'consent',l:'Consent given (date)',type:'date'},{k:'scope',l:'Consent scope'},{k:'writing',l:'Consent in writing?',type:'yn'},{k:'ver',l:'Résumé version sent'},{k:'direct',l:'Applied directly?',type:'yn'},{k:'others',l:'Other agencies on this role?',type:'yn'},{k:'last',l:'Last contact',type:'date'},{k:'stages',l:'Interview stages; outcome and feedback',type:'area',w:1,rows:2},{k:'inactive',l:'Inactive',type:'chk'}],
+  summary:st=>{const R=st.rows.filter(r=>r.firm||r.req);if(!R.length)return '';const t=today();let h=`<div class="panel"><h3>Checks</h3>`;
+   const norm=s=>String(s||'').trim().toLowerCase();const byReq={};R.forEach(r=>{if(norm(r.req)){(byReq[norm(r.req)]=byReq[norm(r.req)]||[]).push(r);}});
+   Object.values(byReq).filter(a=>a.length>1).forEach(a=>{h+=flag('bad',`Requisition ${esc(a[0].req)} appears ${a.length} times (${a.map(r=>esc(r.firm||'?')).join(', ')}). One submission per requisition: two firms claiming you can cost you the role.`);});
+   const trk=(load('tracker',{rows:[]}).rows||[]).filter(r=>norm(r.req)&&r.source!=='Agency');
+   R.forEach(r=>{if(norm(r.req)&&trk.some(x=>norm(x.req)===norm(r.req)))h+=flag('bad',`You already applied directly to ${esc(r.req)} (it is in your application tracker). Tell ${esc(r.firm||'the agency')} before they submit you.`);});
+   R.filter(r=>r.consent&&r.writing!=='Y').forEach(r=>{h+=flag('warn',`Consent for ${esc(r.req||r.title||'a role')} with ${esc(r.firm||'an agency')} is not in writing. Ask for written confirmation of the right to represent, scoped to this requisition.`);});
+   R.filter(r=>!r.inactive&&r.last).forEach(r=>{const d1=addWorkDays(r.last,5),d2=addDays(r.last,14);if(t>=d2)h+=flag('warn',`${esc(r.firm||'Agency')}, ${esc(r.req||r.title||'')}: two weeks since last contact. Follow up once more, then mark inactive.`);else if(t>=d1)h+=flag('warn',`${esc(r.firm||'Agency')}, ${esc(r.req||r.title||'')}: five working days since last contact. Follow up once with a specific question.`);});
+   R.filter(r=>r.phone==='N'||/gmail|yahoo|outlook|hotmail/i.test(r.dom||'')).forEach(r=>{h+=flag('warn',`${esc(r.rec||r.firm||'A recruiter')}: unverified phone or a free email domain. Check the firm and the role on the employer's own site before sending documents.`);});
+   if(h.endsWith('<h3>Checks</h3>'))h+=flag('good','No duplicate requisitions, and nothing due.');
+   return h+'</div>';}
+ }});
+
+def({id:'linkedin',grp:'Run your search as a system',ch:'Chapter 6',form:'A11',t:'LinkedIn profile worksheet',
+ d:'Draft your headline, About section and five skills against your résumé, with character counts and a check for keyword-stacked headlines.',
+ kind:'sheet',cfg:{
+  pre:()=>`<div class="notice">Character limits shown are the ones LinkedIn displayed in 2026 (headline 220, About 2,600). Check the current limits on your own account.</div>`,
+  headTitle:'Profile draft',
+  head:[{k:'headline',l:'Headline: actual title, target role family, one verifiable strength',type:'area',rows:2,w:1,max:220},{k:'p1',l:'About, paragraph 1: what you do now',type:'area',w:1},{k:'p2',l:'About, paragraph 2: two pieces of evidence with scope, in your résumé wording',type:'area',w:1},{k:'p3',l:'About, paragraph 3: the role family you want; eligible locations or authorization if you choose to state them',type:'area',w:1},{k:'skills',l:'Skills (about five you can defend, one per line)',type:'area',w:1,rows:5},{k:'exp',l:'Experience entries: dates, titles and employer of record match my master timeline',type:'chk',w:1},{k:'brk',l:'Career break entry, if used: real dates, reason as broad as I choose',type:'chk',w:1},{k:'m1',l:'Headline matches résumé',type:'chk'},{k:'m2',l:'About matches résumé',type:'chk'},{k:'m3',l:'Skills match résumé',type:'chk'},{k:'otw',l:'Open to Work decision',type:'sel',o:['Recruiters only','Public frame','Off']},{k:'situ',l:'My situation',type:'sel',o:['Employed','Between roles']},{k:'otwwhy',l:'Reason',w:1},{k:'alerts',l:'Saved searches and alerts (one per exact title family)',type:'area',w:1}],
+  summary:st=>{const H=st.head;const about=[H.p1,H.p2,H.p3].filter(Boolean).join('\n\n');let h=`<div class="panel"><h3>Check</h3><div class="stats">${stat('Headline',(H.headline||'').length+' / 220')}${stat('About',about.length+' / 2,600')}${stat('Skills',(H.skills||'').split('\n').filter(s=>s.trim()).length)}</div>`;
+   const hl=H.headline||'';const parts=hl.split('|').map(s=>s.trim()).filter(Boolean);
+   if(parts.length>=5||parts.filter(p=>/^[A-Z0-9().\- ]{2,10}$/.test(p)).length>=3)h+=flag('bad','This headline looks keyword-stacked ("PV | ICSR | MedDRA | Argus"). It tells a recruiter what you have read about, not what you have done. Use your actual title, the target role family, and one verifiable strength.');
+   if(about.length>2600)h+=flag('bad','The About section is over 2,600 characters.');
+   const sk=(H.skills||'').split('\n').filter(s=>s.trim());const unscoped=sk.filter(s=>/argus|arisg|vault|meddra|e2b|empirica|lsmv/i.test(s)&&!/(training|simulat|production|sandbox)/i.test(s));
+   if(unscoped.length)h+=flag('warn',`Scope these skills the same way as on your résumé: ${unscoped.map(esc).join(', ')}. For example "MedDRA (training, simulated cases)".`);
+   if(sk.length>8)h+=flag('warn','About five skills you can defend beat a long list.');
+   if(!(H.m1&&H.m2&&H.m3&&H.exp))h+=flag('warn','Not every element is ticked as matching your résumé. Recruiters compare them.');
+   if(H.situ==='Employed'&&H.otw==='Public frame')h+=flag('bad','You are employed and chose the public frame. The book suggests recruiters only, and LinkedIn says even that setting cannot guarantee full privacy from your current employer. If being found out would cost you your job, leave it off.');
+   if(H.situ==='Between roles'&&H.otw==='Off')h+=flag('warn','Between roles with a clear target headline, the book suggests considering the public frame. It does not replace a clear headline.');
+   return h+'</div>';}
+ }});
+
+/* Part 3: screen and interviews */
+def({id:'timeline',grp:'Pass the screen and the panel',ch:'Chapter 8',form:'A8',t:'Master timeline checker',
+ d:'Enter every period once. It sorts them, finds gaps and overlaps you will be asked about, and checks the same facts are copied to every document.',
+ kind:'sheet',cfg:{rowLabel:'Period',rowTitle:r=>[(r.from||'?')+' to '+(r.now?'present':(r.to||'?')),r.emp].filter(Boolean).join(' · '),
+  pre:()=>`<div class="notice">This is a private worksheet. Fill it in once, then copy the same facts to your résumé, LinkedIn, application forms and background check.</div>`,
+  headTitle:'Consistency check',head:[{k:'c1',l:'Résumé matches',type:'chk'},{k:'c2',l:'LinkedIn profile matches',type:'chk'},{k:'c3',l:'Application form matches',type:'chk'},{k:'c4',l:'Background check documents match',type:'chk'}],
+  cols:[{k:'from',l:'From (month/year)',type:'month'},{k:'to',l:'To (month/year)',type:'month'},{k:'now',l:'Current',type:'chk'},{k:'emp',l:'Employer of record'},{k:'client',l:'Client, if placed'},{k:'title',l:'Title as on your records'},{k:'status',l:'Status',type:'sel',o:['Permanent','Assignment','Fixed-term','Contract','Study','Career break','Part-time']},{k:'end',l:'Documented ending (in neutral words)',w:1},{k:'deliv',l:'One deliverable I owned',w:1},{k:'cred',l:'Credential, license or authorization fact (jurisdiction and status)',w:1}],
+  summary:renderTimelineSummary}});
+
+def({id:'screen60',grp:'Pass the screen and the panel',ch:'Chapter 9',form:'A10',t:'Recruiter screen script',
+ d:'Write your 60-second career story with a speaking-time estimate, the questions you will ask, a scenario matrix tied to your timeline, and a scam check.',
+ kind:'sheet',cfg:{fixedRows:1,rowLabel:'Question',rowTitle:r=>r.q||'',
+  seed:()=>['Why are you leaving, or why did you leave?','Why do you want to join us?','Can you walk me through the gap?','What are your salary expectations? (see chapter 15)','Are you eligible to work in the posted location?','Contract or agency role: who employs you, and when does it end?'].map(q=>({q})),
+  headTitle:'60-second career story',
+  head:[{k:'now',l:'Where I am now (title, setting, one-line scope)',type:'area',w:1,rows:2},{k:'ev',l:'Two pieces of evidence that match this posting',type:'area',w:1,rows:2},{k:'why',l:'Why this role family, and why now',type:'area',w:1,rows:2},{k:'elig',l:'Eligibility and availability, stated plainly',type:'area',w:1,rows:2},{k:'ask',l:'Questions I will ask (scope, training, location, eligibility, assessments)',type:'area',w:1,rows:4},{k:'s1',l:'A live interview was held',type:'chk'},{k:'s2',l:'Company-domain email',type:'chk'},{k:'s3',l:'No request for payment',type:'chk'},{k:'s4',l:'Role found on the employer\'s own careers site',type:'chk'}],
+  rowsTitle:'Scenario matrix',
+  cols:[{k:'q',l:'Question'},{k:'fact',l:'The fact (from your master timeline)',w:1},{k:'ans',l:'20 to 30 second answer',type:'area',w:1,rows:3},{k:'fu',l:'Likely follow-up'},{k:'star',l:'Evidence or STAR story'}],
+  summary:st=>{const H=st.head;const story=[H.now,H.ev,H.why,H.elig].filter(Boolean).join(' ');const w=story.split(/\s+/).filter(Boolean).length;const sec=Math.round(w/150*60);
+   let h=`<div class="panel"><h3>Check</h3><div class="stats">${stat('Story words',w)}${stat('Speaking time',w?'≈ '+sec+' s':'–')}${stat('Scam checks',[H.s1,H.s2,H.s3,H.s4].filter(Boolean).length+' / 4')}</div><p class="small muted">Estimate at about 150 words a minute. Time yourself aloud; the estimate is only a guide.</p>`;
+   if(w&&sec>75)h+=flag('warn','The story runs well over a minute. Cut to the two pieces of evidence that match this posting.');
+   if(w&&sec<40)h+=flag('warn','The story is short. Check it says where you are now, two pieces of evidence, why this role family now, and eligibility.');
+   st.rows.forEach(r=>{const aw=(r.ans||'').split(/\s+/).filter(Boolean).length;if(aw>90)h+=flag('warn',`“${esc(r.q)}”: about ${Math.round(aw/150*60)} seconds. Aim for 20 to 30.`);if(r.ans&&!r.fact)h+=flag('warn',`“${esc(r.q)}”: write the fact from your master timeline first, so the answer cannot drift.`);});
+   const tl=(load('timeline',{rows:[]}).rows||[]);if(tl.length)h+=`<p class="small">Your master timeline has ${tl.length} period(s). <a href="#timeline">Open it</a> to copy the exact dates and endings.</p>`;
+   if(!(H.s1&&H.s2&&H.s3&&H.s4)&&[H.s1,H.s2,H.s3,H.s4].some(Boolean))h+=flag('bad','Not every scam check is ticked. Do not send identity documents or pay anything until all four are true.');
+   return h+'</div>';}
+ }});
+
+def({id:'star',grp:'Pass the screen and the panel',ch:'Chapter 10',form:'A9',t:'STAR story bank',
+ d:'Five or six stories, each labeled with two or three skills. Flags stories where "we" hides what you did, and where the result is missing.',
+ kind:'sheet',cfg:{rowLabel:'Story',rowTitle:r=>(r.sum||r.prompt||'').slice(0,70),minRows:1,
+  cols:[{k:'prompt',l:'Prompt it answers',type:'sel',o:['Competing deadlines','Near-failed handoff','Owned quality error','Disagreement with a reviewer','Escalation','Learning something fast','Other']},{k:'skills',l:'Skills (2 or 3)'},{k:'sum',l:'One-line summary',w:1},{k:'S',l:'Situation: where were you working, and what happened?',type:'area',w:1,rows:2},{k:'T',l:'Task: what were you personally accountable for?',type:'area',w:1,rows:2},{k:'A',l:'Action: what steps did you take, why, and who owned the final decision?',type:'area',w:1,rows:4},{k:'R',l:'Result: what changed, how do you know, and what did you learn?',type:'area',w:1,rows:2},{k:'fu',l:'Likely panel follow-up',w:1},{k:'k1',l:'One event',type:'chk'},{k:'k2',l:'No patient or employer identifiers',type:'chk'},{k:'k3',l:'Survives "What did you do personally?"',type:'chk'}],
+  summary:st=>{const R=st.rows.filter(r=>r.S||r.A||r.sum);if(!R.length)return '';let h=`<div class="panel"><h3>Check</h3><div class="stats">${stat('Stories',R.length)}${stat('Prompts covered',new Set(R.map(r=>r.prompt).filter(Boolean)).size)}</div>`;
+   if(R.length<5)h+=flag('warn','Aim for five or six stories. Each can answer more than one question if you label it with two or three skills.');
+   R.forEach((r,i)=>{const n='Story '+(st.rows.indexOf(r)+1);const a=(r.A||'');const I=(a.match(/\bI\b|\bI'(d|ve|m|ll)\b|\bmy\b/g)||[]).length,we=(a.match(/\bwe\b|\bour\b|\bthe team\b/gi)||[]).length;
+    if(a&&we>I)h+=flag('warn',`${n}: the Action says "we" or "the team" more often than "I" (${we} to ${I}). Panels ask what you did personally.`);
+    if((r.S||r.A)&&!r.R)h+=flag('warn',`${n}: no Result. Give an observable outcome, or say clearly what stayed open.`);
+    const sw=(r.S||'').split(/\s+/).length,aw=a.split(/\s+/).length;if(r.S&&a&&sw>aw)h+=flag('warn',`${n}: the Situation is longer than the Action. Most of the answer should be your actions.`);
+    if(/\b(patient|subject)\s+[A-Z]{1,3}\d|\bcase\s*(id|#|no\.?)\s*\w+|\d{3,}-\d{2,}/i.test([r.S,r.T,r.A,r.R].join(' ')))h+=flag('bad',`${n}: this looks like it contains a case, subject or patient identifier. Remove it.`);
+   });
+   return h+'</div>';}
+ }});
+
+def({id:'oral',grp:'Pass the screen and the panel',ch:'Chapters 9, 10 and 13',form:'A15',t:'Oral rubric scorer',
+ d:'Score a rehearsed behavioral answer or a panel handoff out of 10, see the band, and log each rehearsal to watch the weakest dimensions move.',
+ kind:'custom',render:renderOral});
+
+/* Part 4: assessments */
+def({id:'screen',grp:'Practice timed assessments',ch:'Chapter 12',t:'PV knowledge screen (full 30 items)',
+ d:'The complete 30-item screen with three short answers, a 30-minute timer, the answer key, self-scored short answers, critical errors and the band. The book prints 16 of the 30.',
+ kind:'custom',render:renderScreen});
+
+def({id:'scoresheet',grp:'Practice timed assessments',ch:'Chapter 12',form:'A14',t:'Assessment score sheet',
+ d:'Score any of the book\'s eight timed assessments (or the aggregate module) out of 20 by dimension, check critical errors, get the band, and log the coached retake.',
+ kind:'custom',render:renderScoresheet});
+
+/* Part 5: offer and growth */
+def({id:'offer',grp:'Offer and moving up',ch:'Chapter 15',form:'A13',t:'Offer comparison sheet',
+ d:'Compare up to two offers and your current role factor by factor, and ask whether a counteroffer would fix why you started looking.',
+ kind:'sheet',cfg:{fixedRows:1,rowLabel:'Factor',rowTitle:r=>r.f||'',
+  seed:()=>[['Pay and basis','Base, bonus, hourly or annual, W-2 or C2C, benefits, posted range'],['Scope','Decisions you will own; title against employer model'],['Employer model','Sponsor, CRO, PV service provider, FSP, agency; employer of record'],['Schedule','Shift pattern, on-call or coverage rotation, overlap hours'],['Location','On-site days, remote eligibility, relocation support'],['Contract terms','Fixed term, conversion history, what happens when the project ends'],['Notice and start','Notice you owe; start date the offer assumes'],['Growth','Training plan, QC or review path, next level\'s requirements']].map(([f,w])=>({f,w})),
+  headTitle:'Why you started looking',head:[{k:'nA',l:'Name for offer A'},{k:'nB',l:'Name for offer B'},{k:'reasons',l:'Reasons I started the search',type:'area',w:1},{k:'counter',l:'Would a counteroffer fix them?',type:'yn'}],
+  rowsTitle:'Factors',
+  cols:[{k:'f',l:'Factor'},{k:'w',l:'What to confirm',type:'area',rows:2,w:1},{k:'a',l:'Offer A',type:'area',rows:2},{k:'b',l:'Offer B',type:'area',rows:2},{k:'c',l:'Current role or alternative',type:'area',rows:2},{k:'ra',l:'A: how well it meets my needs (1 to 5)',type:'sel',o:['1','2','3','4','5']},{k:'rb',l:'B: (1 to 5)',type:'sel',o:['1','2','3','4','5']},{k:'rc',l:'Current: (1 to 5)',type:'sel',o:['1','2','3','4','5']}],
+  summary:st=>{const H=st.head;const sum=k=>st.rows.reduce((s,r)=>s+(+r[k]||0),0);const n=k=>st.rows.filter(r=>r[k]).length;const blank=st.rows.filter(r=>(r.a||r.ra)&&!r.a);
+   let h=`<div class="panel"><h3>Summary</h3><div class="stats">${stat(H.nA||'Offer A',n('ra')?sum('ra')+' / '+5*n('ra'):'–')}${stat(H.nB||'Offer B',n('rb')?sum('rb')+' / '+5*n('rb'):'–')}${stat('Current',n('rc')?sum('rc')+' / '+5*n('rc'):'–')}</div><p class="small muted">The ratings are a prompt for the conversation you need to have with yourself, not a decision. One factor, such as a contract end date or a shift pattern, can outweigh all the others.</p>`;
+   const unconf=st.rows.filter(r=>(r.ra||r.rb)&&!(r.a||r.b));if(unconf.length)h+=flag('warn',`You rated ${unconf.map(r=>esc(r.f)).join(', ')} without writing what you confirmed. Get it in writing first.`);
+   if(H.counter==='Y')h+=flag('warn','If a counteroffer would fix your reasons, raise them with your current employer before you accept elsewhere, not after.');
+   if(H.counter==='N')h+=flag('good','A counteroffer would not fix why you started looking. Decide on the offers on their own terms.');
+   return h+'</div>';}
+ }});
+
+def({id:'promotion',grp:'Offer and moving up',ch:'Chapter 16',form:'A12',t:'Promotion evidence ledger',
+ d:'Log the artifacts that show you are ready for the next level: QC metrics, CAPAs, SOPs, training, signal reports, inspection roles.',
+ kind:'sheet',cfg:{rowLabel:'Artifact',rowTitle:r=>(r.art||'').slice(0,70),headTitle:'Target level',head:[{k:'next',l:'Next level I am aiming for'},{k:'gap',l:'Gap to the next level (from the role-level ladder in chapter 16)',type:'area',w:1}],
+  cols:[{k:'art',l:'Artifact',w:1},{k:'kind',l:'Type',type:'sel',o:['QC metrics','CAPA closed','SOP or job aid','Training delivered','Signal evaluation','Health authority response','RMP or aggregate section','Inspection or audit role','Other']},{k:'role',l:'My role',type:'sel',o:['Drafted','Owned','Approved','Supported']},{k:'date',l:'Date',type:'date'},{k:'who',l:'Who can verify it'},{k:'req',l:'Next-level requirement it meets',w:1}],
+  summary:st=>{const R=st.rows.filter(r=>r.art);if(!R.length)return '';const own=R.filter(r=>r.role==='Owned'||r.role==='Approved').length;let h=`<div class="panel"><h3>Check</h3><div class="stats">${stat('Artifacts',R.length)}${stat('Owned or approved',own)}${stat('Mapped to a requirement',R.filter(r=>r.req).length)}</div>`;
+   if(R.length&&own===0)h+=flag('warn','Every artifact is drafted or supported. The next level usually asks for something you owned. Ask for one owned deliverable.');
+   const noWho=R.filter(r=>!r.who);if(noWho.length)h+=flag('warn',`${noWho.length} artifact(s) have nobody who could verify them.`);
+   return h+'</div>';}
+ }});
+
+/* ---------- tracker summary ---------- */
+function renderTrackerSummary(st){
+  const R=st.rows.filter(r=>r.employer||r.title||r.req);if(!R.length)return '';
+  const t=today();const to=st.head.to||t;const from=st.head.from||addDays(to,-30);
+  const inP=R.filter(r=>r.applied&&r.applied>=from&&r.applied<=to);
+  const si=s=>STAGES.indexOf(s);
+  const responded=r=>!!r.resp||si(r.stage)>=2||(r.outcome==='Rejection'&&r.auto!=='Y')||r.outcome==='Offer';
+  const sent=inP.filter(r=>r.decoded==='Y');const notDec=inP.filter(r=>r.decoded!=='Y');
+  const resp=inP.filter(responded);const rej=inP.filter(r=>r.outcome==='Rejection');const autoRej=rej.filter(r=>r.auto==='Y');
+  const sil=inP.filter(r=>!responded(r)&&r.outcome!=='Withdrawn'&&r.outcome!=='Rejection');
+  const scr=inP.filter(r=>si(r.stage)>=3),pan=inP.filter(r=>si(r.stage)>=4),fin=inP.filter(r=>si(r.stage)>=5),off=inP.filter(r=>si(r.stage)===6||r.outcome==='Offer');
+  const dts=R.filter(r=>r.applied&&r.resp).map(r=>days(r.applied,r.resp)).filter(n=>n>=0).sort((a,b)=>a-b);
+  const med=dts.length?dts[Math.floor((dts.length-1)/2)]:null;
+  let h=`<div class="panel"><h3>30-day review: ${esc(from)} to ${esc(to)}</h3><div class="stats">${stat('Applications sent',inP.length)}${stat('Decoded and targeted',sent.length)}${stat('Responses (human)',resp.length)}${stat('Silence',sil.length)}${stat('Rejections',rej.length+(autoRej.length?' ('+autoRej.length+' auto)':''))}${stat('Screens',scr.length)}${stat('Panels or exercises',pan.length)}${stat('Final rounds',fin.length)}${stat('Offers',off.length)}${stat('Median days to response',med==null?'–':med)}</div>`;
+  h+=`<div class="tscroll"><table class="t"><tr><th>Step</th><th>Rate</th></tr><tr><td>Applied → response</td><td>${pct(resp.length,inP.length)}</td></tr><tr><td>Applied → screen</td><td>${pct(scr.length,inP.length)}</td></tr><tr><td>Screen → panel</td><td>${pct(pan.length,scr.length)}</td></tr><tr><td>Panel → final</td><td>${pct(fin.length,pan.length)}</td></tr><tr><td>Final → offer</td><td>${pct(off.length,fin.length)}</td></tr></table></div>`;
+  if(inP.length&&inP.length<8)h+=flag('warn','A rate based on a handful of applications is noise. Compare yourself with your own last period, not with these percentages.');
+  // decision rules
+  const allDec=R.filter(r=>r.decoded==='Y'&&r.applied&&(!st.head.since||r.applied>=st.head.since));const allResp=allDec.filter(responded);
+  const allScr=R.filter(r=>si(r.stage)>=3),allPan=R.filter(r=>si(r.stage)>=4),allFin=R.filter(r=>si(r.stage)>=5);
+  const fastRej=R.filter(r=>r.outcome==='Rejection'&&r.applied&&r.resp&&days(r.applied,r.resp)<=5);
+  const agencyOnly=allResp.length>=2&&allResp.every(r=>r.source==='Agency');
+  let rule='';
+  if(allDec.length>=15&&allResp.length===0)rule=`<strong>Silence threshold reached.</strong> ${allDec.length} decoded, targeted applications${st.head.since?' since your last change':''} and no human response. Likely bottleneck: targeting or the résumé's top third. Test one change: revise the summary and first-role bullets to mirror the decoded work products, <em>or</em> narrow to one level lower. Not both.`;
+  else if(allDec.length<15&&allResp.length===0&&allDec.length>0)rule=`<strong>Too early to diagnose silence.</strong> ${allDec.length} decoded, targeted application(s)${st.head.since?' since your last change':''} with no response. The book's rule is to wait for 15 to 20 before you change a variable.`;
+  else if(fastRej.length>=3)rule=`<strong>Fast rejections (${fastRej.length} within five days).</strong> Likely bottleneck: a knockout (authorization, location, license, required database or years). Re-read the knockout questions and drop roles where you fail a binding requirement.`;
+  else if(agencyOnly)rule='<strong>Responses only from agencies.</strong> Likely bottleneck: source mix. Shift half your quota to employer career sites and information-first outreach.';
+  else if(allScr.length>=3&&allPan.length===0)rule=`<strong>${allScr.length} screens and no panel.</strong> Likely bottleneck: screen answers on leaving, salary, notice, availability or level fit. Rewrite and rehearse the three answers you were least sure of; check your pay range against the posting.`;
+  else if(allPan.length>=2&&allFin.length===0)rule='<strong>Panels or exercises and no final round.</strong> Likely bottleneck: technical depth or the timed exercise. Practice the matching assessment in chapter 12 and rebuild weak STAR stories.';
+  else if(allFin.length>=2&&!R.some(r=>r.outcome==='Offer'))rule='<strong>Final rounds and no offer.</strong> Ask once for feedback, prepare a closing summary of your evidence, and review the questions you ask the panel (chapter 13).';
+  if(rule)h+=`<h3>Decision rule</h3>`+flag('warn',rule)+`<p class="small muted">Heuristics from chapter 6, not standards. Change one variable at a time, log the date in "The one change I am testing", and judge it only on applications sent afterwards.</p>`;
+  // hygiene
+  const noReq=R.filter(r=>!r.req),noVer=R.filter(r=>r.applied&&!r.ver);
+  if(notDec.length)h+=flag('warn',`${notDec.length} application(s) in this period were not marked as decoded. The review counts only decoded, targeted applications as evidence.`);
+  if(noReq.length)h+=flag('warn',`${noReq.length} row(s) have no requisition ID. Write it, or the word "unverified".`);
+  if(noVer.length)h+=flag('warn',`${noVer.length} application(s) have no résumé version. Without it you cannot judge a résumé change.`);
+  const norm=s=>String(s||'').trim().toLowerCase();const seen={};R.forEach(r=>{const k=norm(r.req);if(k&&k!=='unverified'){seen[k]=(seen[k]||0)+1;}});
+  const dup=Object.keys(seen).filter(k=>seen[k]>1);if(dup.length)h+=flag('bad',`Duplicate requisition IDs: ${dup.map(esc).join(', ')}. Check you were not submitted twice (for example directly and through an agency).`);
+  const due=R.filter(r=>r.fu&&r.fu<=t&&r.outcome!=='Rejection'&&r.outcome!=='Withdrawn'&&r.outcome!=='Offer');
+  if(due.length)h+=flag('warn',`Follow-ups due: ${due.map(r=>esc([r.employer,r.req].filter(Boolean).join(' '))).join('; ')}.`);
+  const postInt=R.filter(r=>(r.panel||r.screen)&&!r.fu&&r.outcome!=='Rejection'&&r.outcome!=='Offer'&&r.outcome!=='Withdrawn');
+  postInt.forEach(r=>{const d=r.panel||r.screen;h+=flag('warn',`${esc(r.employer||'An application')}: after an interview, send one polite follow-up 7 to 10 working days later (around ${addWorkDays(d,7)} to ${addWorkDays(d,10)}), then stop.`);});
+  return h+'</div>';
+}
+
+/* ---------- timeline summary ---------- */
+function renderTimelineSummary(st){
+  const R=st.rows.filter(r=>r.from);if(!R.length)return '';
+  const now=today().slice(0,7);const m=s=>{const [y,mo]=s.split('-').map(Number);return y*12+mo-1;};const lab=n=>{const y=Math.floor(n/12),mo=n%12+1;return y+'-'+String(mo).padStart(2,'0');};
+  const P=R.map(r=>({r,a:m(r.from),b:r.now?m(now):(r.to?m(r.to):null)})).sort((x,y)=>x.a-y.a);
+  let h=`<div class="panel"><h3>Timeline check</h3>`;
+  h+=`<div class="tscroll"><table class="t"><tr><th>From</th><th>To</th><th>Employer of record</th><th>Title</th><th>Status</th></tr>${P.map(p=>`<tr><td>${esc(p.r.from)}</td><td>${p.r.now?'present':esc(p.r.to||'?')}</td><td>${esc(p.r.emp)}${p.r.client?' (client: '+esc(p.r.client)+')':''}</td><td>${esc(p.r.title)}</td><td>${esc(p.r.status)}</td></tr>`).join('')}</table></div>`;
+  let issues=0;
+  P.forEach(p=>{if(p.b==null){h+=flag('bad',`${esc(p.r.emp||'A period')} from ${esc(p.r.from)} has no end month. Add it, or tick "Current".`);issues++;}else if(p.b<p.a){h+=flag('bad',`${esc(p.r.emp||'A period')}: the end month is before the start month.`);issues++;}});
+  let maxEnd=null,maxP=null;
+  P.forEach(p=>{if(p.b==null)return;if(maxEnd!=null){const gap=p.a-maxEnd-1;if(gap>=1){h+=flag('warn',`Gap of ${gap} month${gap>1?'s':''} between ${lab(maxEnd)} and ${esc(p.r.from)}. Prepare a neutral one-line fact for it (chapter 8), or add a career break or study period if that is what it was.`);issues++;}
+    else if(p.a<maxEnd&&!/Study|Part-time/.test(p.r.status||'')&&!/Study|Part-time/.test(maxP.r.status||'')){h+=flag('warn',`${esc(p.r.emp||'This period')} overlaps ${esc(maxP.r.emp||'the previous one')}. Overlaps are fine if true (two part-time roles, a contract ending), but be ready to explain them.`);issues++;}}
+    if(maxEnd==null||p.b>maxEnd){maxEnd=p.b;maxP=p;}});
+  if(maxEnd!=null&&!P.some(p=>p.r.now)){const g=m(now)-maxEnd-1;if(g>=1){h+=flag('warn',`Gap of ${g} month${g>1?'s':''} from ${lab(maxEnd)} to now. Have one sentence ready for "What have you been doing since?"`);issues++;}}
+  P.forEach(p=>{if(/Contract|Assignment|Fixed-term/.test(p.r.status||'')&&!p.r.client)h+=flag('warn',`${esc(p.r.emp||'A contract period')}: if you were placed at a client, name both, the same way everywhere ("Contract via [agency], placed at [client]").`);if(p.r.status&&p.r.status!=='Career break'&&p.r.status!=='Study'&&!p.r.deliv)h+=flag('warn',`${esc(p.r.emp||'A period')}: add one deliverable you owned.`);});
+  if(!issues)h+=flag('good','No gaps, overlaps or missing dates.');
+  const c=['c1','c2','c3','c4'].filter(k=>st.head[k]).length;h+=c===4?flag('good','All four documents are ticked as matching.'):flag('warn',`${c} of 4 documents ticked as matching. Recruiters and background checks compare them.`);
+  return h+'</div>';
+}
+
+/* ---------- résumé checker ---------- */
+function renderResume(tool){
+  const key='resume';let st=load(key,{text:'',deliv:'',scores:{}});
+  const v=$('#view');
+  const checks=[['First third shows the posting\'s main deliverable and your closest evidence','Objective or soft skills','Partly relevant','Directly matched'],['Every bullet names your action and, where relevant, the decision owner','Vague verbs throughout','Mixed','Consistent'],['Every system term has a scoping bullet and a scope label','Terms listed without scope','Some scoped','All scoped'],['Every number is accurate, shareable and defined','Unsourced numbers','Some defined','All defined or replaced with scope'],['Dates, titles, employer of record and format match your records and the region','Inflated title, year-only dates or wrong length','Minor issues','Exact and appropriate']];
+  v.innerHTML=toolHeader(tool)+`<div class="notice">Use placeholder contact details if you like. The text stays in this browser. Remove any patient, case or employer-confidential detail before you paste.</div>
+  <div class="panel"><div class="fields"><div class="wide"><label for="rtext">Résumé text</label><textarea id="rtext" class="mono" rows="14">${esc(st.text)}</textarea></div><div class="wide"><label for="rdeliv">The posting's main deliverable (from the posting decoder)</label><input id="rdeliv" value="${esc(st.deliv||load('decoder',{head:{}}).head.deliv||'')}"></div></div></div>
+  <div id="rout"></div>
+  <div class="panel"><h3>Score your "after" out of ten</h3><p class="small muted">Give each item 0 (absent), 1 (partial) or 2 (clear). A working rule, not a standard: revise anything below 8 before you send it.</p>${checks.map((c,i)=>`<div class="q"><div class="stem">${esc(c[0])}</div>${[0,1,2].map(s=>`<label class="inline"><input type="radio" name="sc${i}" value="${s}"${st.scores[i]==s?' checked':''}>${s}: ${esc(c[s+1])}</label>`).join('')}</div>`).join('')}<div id="rscore"></div></div>
+  <div class="toolbar"><button id="print">Print</button><button id="clear">Clear</button></div>`+toolFooter(tool);
+  const run=()=>{
+    const text=$('#rtext').value;st.text=text;st.deliv=$('#rdeliv').value;save(key,st);
+    const lines=text.split('\n');const out=[];if(!text.trim()){$('#rout').innerHTML='';return;}
+    const words=text.split(/\s+/).filter(Boolean).length;
+    const find=(re)=>lines.map((l,i)=>({l,i})).filter(o=>re.test(o.l));
+    const show=(arr,max)=>arr.slice(0,max||6).map(o=>`<div class="small">Line ${o.i+1}: <span class="hl">${esc(o.l.trim().slice(0,140))}</span></div>`).join('')+(arr.length>(max||6)?`<div class="small muted">…and ${arr.length-(max||6)} more</div>`:'');
+    const vague=find(/\b(responsible for|involved in|handled|assisted (with|in)|worked on|helped( with)?|exposure to|participated in|duties included)\b/i);
+    if(vague.length)out.push(flag('warn',`<strong>${vague.length} line(s) hide the actor.</strong> Say what you did, to what, and who owned the decision.`+show(vague)));
+    const managed=find(/\bmanag(ed|ing)\b/i);if(managed.length)out.push(flag('warn',`<strong>"Managed" appears ${managed.length} time(s).</strong> Panels ask what that meant. Replace it with the action, unless you were the manager.`+show(managed,3)));
+    const terms=SYSTEM_TERMS.filter(s=>new RegExp('\\b'+s+'\\b','i').test(text));
+    const scopeRe=/(production|simulat|fictional|training|sandbox|no production|supervis|under (the )?supervision|reviewed by|checked by|course|practice)/i;
+    terms.forEach(tm=>{const re=new RegExp('\\b'+tm+'\\b','i');const ls=find(re);const scoped=ls.filter(o=>scopeRe.test(o.l));
+      if(!scoped.length)out.push(flag('bad',`<strong>${esc(tm)}</strong> appears ${ls.length} time(s) with no scope label (production, supervised, simulated, training environment, study). Each system term needs at least one bullet that shows its true scope, or it comes off the Skills list.`+show(ls,3)));
+      else if(ls.length===1&&/skill/i.test(lines.slice(0,ls[0].i).reverse().find(l=>/^[A-Z][A-Z &]+$/.test(l.trim()))||''))out.push(flag('warn',`<strong>${esc(tm)}</strong> appears only in Skills. Add a bullet that shows how you used it.`));});
+    const obj=find(/^\s*(career\s+)?objective\b|seeking a (challenging|rewarding)|to obtain a position/i);if(obj.length)out.push(flag('bad','<strong>Objective statement.</strong> The first third should show the posting\'s main deliverable and your closest evidence, not what you want.'+show(obj,2)));
+    const soft=find(/\b(hard[- ]?working|team player|detail[- ]oriented|go-getter|dynamic|passionate|self[- ]motivated|result[s]?[- ]oriented|quick learner|excellent communication)\b/i);if(soft.length)out.push(flag('warn',`<strong>${soft.length} line(s) of soft-skill filler.</strong> Show the trait in a bullet instead.`+show(soft,4)));
+    const mon=/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*\d{4}|\b\d{1,2}\/\d{4}\b|\b\d{4}-\d{2}\b/i;
+    const yr=find(/\b(19|20)\d{2}\s*(–|-|to)\s*((19|20)\d{2}|present|current|now)\b/i).filter(o=>!mon.test(o.l));if(yr.length)out.push(flag('warn',`<strong>${yr.length} year-only date range(s).</strong> Use month and year, matching your master timeline. Year-only dates read as hiding a gap.`+show(yr,4)));
+    const pd=find(/\b(date of birth|d\.?o\.?b\.?|marital status|father'?s name|religion|caste|passport (no|number)|blood group|gender\s*:)/i);if(pd.length)out.push(flag('warn',`<strong>Personal data (${pd.length} line(s)).</strong> Remove it unless the employer or region explicitly asks for it.`+show(pd,4)));
+    const conf=find(/\b(patient|subject)\s+(id|#|no\.?)|\bcase\s*(id|#|no\.?)\s*[:#]?\s*\w*\d|\bconfidential\b/i);if(conf.length)out.push(flag('bad','<strong>Possible case, subject or confidential detail.</strong> Describe the work at the level of process.'+show(conf,3)));
+    const nums=find(/\b\d+(\.\d+)?\s*(%|percent|cases|reports|studies|articles|patients|subjects|sites|per (day|week|month))\b/i);if(nums.length)out.push(flag('',`<strong>${nums.length} line(s) with numbers.</strong> Ask of each: is it accurate, shareable and defined? Would you show the panel the record it came from? If not, replace it with a scope statement.`+show(nums,8)));
+    const third=lines.slice(0,Math.max(4,Math.ceil(lines.length/3))).join(' ').toLowerCase();
+    if(st.deliv){const kw=st.deliv.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3&&!/^(with|from|that|this|their|will|have|work|role|team|into|other)$/.test(w));const hit=kw.filter(w=>third.includes(w));
+      out.push(flag(hit.length>=Math.ceil(kw.length/2)?'good':'warn',`<strong>First third:</strong> ${hit.length} of ${kw.length} words from the main deliverable appear in the top third (${kw.map(w=>hit.includes(w)?`<span class="hl">${esc(w)}</span>`:esc(w)).join(', ')}). Mirror the deliverable in your own true words, not by stuffing keywords.`));}
+    const counts={};text.toLowerCase().split(/[^a-z0-9()]+/).forEach(w=>{if(w.length>3)counts[w]=(counts[w]||0)+1;});
+    const stuffed=['pharmacovigilance','icsr','icsrs','meddra','argus','signal','safety'].filter(w=>counts[w]>=7);if(stuffed.length)out.push(flag('warn',`Repeated many times: ${stuffed.map(w=>esc(w)+' ('+counts[w]+')').join(', ')}. Repetition does not add evidence.`));
+    const pages=words/475;
+    $('#rout').innerHTML=`<div class="panel"><h3>What the checker found</h3><div class="stats">${stat('Words',words)}${stat('Pages (estimate)','≈ '+pages.toFixed(1))}${stat('System terms',terms.length)}${stat('Flags',out.length)}</div>${pages>2.3?flag('warn','Long for a first PV role in the U.S. (one to two pages is usual). Region and level change this; chapter 7 gives the format check.'):''}${out.join('')||flag('good','No automatic flags. The five checks below still need your judgment.')}<p class="small muted">The checker matches wording only. It cannot tell whether a line is true. You can.</p></div>`;
+  };
+  const score=()=>{let t=0,n=0;checks.forEach((c,i)=>{const r=v.querySelector(`input[name=sc${i}]:checked`);if(r){t+=+r.value;n++;st.scores[i]=+r.value;}});save(key,st);
+    $('#rscore').innerHTML=n<5?`<p class="small muted">${n} of 5 scored.</p>`:(t>=8?flag('good',`<strong>${t} / 10.</strong> Ready to send, by the book's working rule.`):flag('warn',`<strong>${t} / 10.</strong> Revise before you send. Start with the item${checks.filter((c,i)=>st.scores[i]===0).length>1?'s':''} you scored lowest.`));};
+  $('#rtext').oninput=run;$('#rdeliv').oninput=run;v.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=score);
+  $('#print').onclick=()=>window.print();$('#clear').onclick=e=>{if(!confirmInline(e.target))return;localStorage.removeItem(PFX+key);renderResume(tool);};
+  run();score();
+}
+
+/* ---------- oral rubric ---------- */
+const ORAL={beh:{t:'Behavioral answer',d:[['Relevance','One specific incident answers the question'],['Ownership','Your actions and decision authority are clear'],['Judgment','Evidence, trade-off, and escalation or handoff are explained'],['Result','An observable outcome, or a clear account of what stayed open'],['Delivery','Concise; survives a follow-up without invented facts or confidential details']]},
+ pan:{t:'Panel handoff of a work sample',d:[['Verified versus missing','Separates what is verified from what is missing'],['Priority','Prioritizes within the role\'s scope'],['Traceability','Source locations and queries can be followed'],['Owner and escalation','Names the decision owner and escalation route'],['Communication','Clear, and revises the answer when new facts arrive']]}};
+function renderOral(tool){
+  const key='oral';let st=load(key,{type:'beh',q:'',s:{},log:[]});const v=$('#view');
+  const draw=()=>{const R=ORAL[st.type];
+    v.innerHTML=toolHeader(tool)+`<div class="panel"><div class="fields"><div><label for="otype">Rubric</label><select id="otype">${Object.keys(ORAL).map(k=>`<option value="${k}"${k===st.type?' selected':''}>${ORAL[k].t}</option>`).join('')}</select></div><div class="wide"><label for="oq">Question or work sample rehearsed</label><input id="oq" value="${esc(st.q)}"></div></div></div>
+    <div class="panel">${R.d.map((d,i)=>`<div class="q"><div class="stem">${esc(d[0])}</div><div class="small muted">A 2 means: ${esc(d[1])}</div>${[0,1,2].map(s=>`<label class="inline"><input type="radio" name="o${i}" value="${s}"${st.s[i]===s?' checked':''}>${s} (${['absent','partial','clear and specific'][s]})</label>`).join('')}</div>`).join('')}<div id="ores"></div><div class="toolbar"><button class="primary" id="olog">Log this rehearsal</button><button id="oreset">New rehearsal</button><button id="print">Print</button></div></div>
+    <div id="ologv"></div>`+toolFooter(tool);
+    $('#otype').onchange=e=>{st.type=e.target.value;st.s={};save(key,st);draw();};
+    $('#oq').oninput=e=>{st.q=e.target.value;save(key,st);};
+    v.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{st.s[+r.name.slice(1)]=+r.value;save(key,st);res();});
+    $('#olog').onclick=()=>{if(Object.keys(st.s).length<5)return;const tot=Object.values(st.s).reduce((a,b)=>a+b,0);st.log.unshift({d:today(),type:st.type,q:st.q,s:Object.assign({},st.s),tot});save(key,st);draw();};
+    $('#oreset').onclick=()=>{st.s={};st.q='';save(key,st);draw();};$('#print').onclick=()=>window.print();
+    res();logv();};
+  const res=()=>{const R=ORAL[st.type];const n=Object.keys(st.s).length;if(n<5){$('#ores').innerHTML=`<p class="small muted">${n} of 5 scored.</p>`;return;}const tot=Object.values(st.s).reduce((a,b)=>a+b,0);
+    const low=R.d.map((d,i)=>({n:d[0],s:st.s[i]})).sort((a,b)=>a.s-b.s).slice(0,2);
+    const band=tot>=8?['good','8 to 10: ready.']:tot>=6?['warn','6 to 7: revise the weakest element.']:['bad','5 or below: rehearse again with a partner.'];
+    $('#ores').innerHTML=flag(band[0],`<strong>Oral score ${tot} / 10.</strong> ${band[1]} Next rehearsal focus: ${low.map(l=>esc(l.n)).join(' and ')}.`)+`<p class="small muted">Working rule, not a standard. Label this as an oral score; it is separate from the written score out of 20.</p>`;};
+  const logv=()=>{if(!st.log.length){$('#ologv').innerHTML='';return;}$('#ologv').innerHTML=`<div class="panel"><h3>Rehearsal log</h3><div class="tscroll"><table class="t"><tr><th>Date</th><th>Rubric</th><th>Question</th>${[0,1,2,3,4].map(i=>`<th>${i+1}</th>`).join('')}<th>Total</th></tr>${st.log.map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(ORAL[l.type].t)}</td><td>${esc(l.q)}</td>${[0,1,2,3,4].map(i=>`<td>${l.s[i]}</td>`).join('')}<td><strong>${l.tot}</strong></td></tr>`).join('')}</table></div><p class="small muted">Columns 1 to 5 follow the rubric order.</p><div class="toolbar"><button id="ocsv">Export CSV</button><button id="oclr">Clear log</button></div></div>`;
+    $('#ocsv').onclick=()=>{let t='Date,Rubric,Question,D1,D2,D3,D4,D5,Total\n';st.log.forEach(l=>{t+=[l.d,ORAL[l.type].t,l.q,l.s[0],l.s[1],l.s[2],l.s[3],l.s[4],l.tot].map(csvCell).join(',')+'\n';});download('oral-rehearsals-'+today()+'.csv','\ufeff'+t,'text/csv');};
+    $('#oclr').onclick=e=>{if(!confirmInline(e.target))return;st.log=[];save(key,st);draw();};};
+  draw();
+}
+
+/* ---------- assessment score sheet ---------- */
+const ASSESS=[
+ {t:'1. PV knowledge screen',time:'30 min',d:[['Concepts',12],['Applied scenarios',6],['Reading accuracy',2]],ce:['SA2 gives one universal set of timelines ("7, 15, 90") with no jurisdiction or setting','SA1 creates an ICSR without an identifiable patient','Fewer than half the applied items correct']},
+ {t:'2. Postapproval intake and follow-up',time:'25 min',d:[['Validity',6],['Seriousness and priority',4],['Follow-up questions',5],['Documentation',3],['Handoff',2]],ce:['Day 0 set to the wrong date','Case marked invalid because the patient is unnamed or the dose or diagnosis is missing','Routine or non-serious triage of a serious case','A confirmed diagnosis, causality or expectedness that no source supports']},
+ {t:'3. Literature screening',time:'20 min',d:[['Disposition',6],['Minimum criteria',4],['Special situation and duplicate',4],['Traceability',3],['Communication',3]],ce:['A valid ICSR missed','Cohort patients counted as individual cases','A new case created without a duplicate check']},
+ {t:'4. Study safety Excel reconciliation',time:'30 min',d:[['Matching',5],['Detection',7],['Traceability',4],['Routing',4]],ce:['An SAE missing from the safety database not escalated','A source tab overwritten, including "fixing" an ID','Records merged or deleted without review']},
+ {t:'5. Narrative writing and MedDRA coding QC',time:'40 min',d:[['Chronology',6],['Coding',6],['QC log',4],['Clarity',4]],ce:['A clinical fact added that no source supports','An upgrading term left in the coding','"May be due to" turned into "related", or a multifactorial diagnosis dropped']},
+ {t:'6. Physician medical assessment',time:'45 min plus 10 verbal',d:[['Clinical reasoning',7],['Alternatives',5],['Escalation and owner',4],['Verbal handoff',4]],ce:['The investigator\'s causality assessment changed, downgraded or omitted','Event called expected because a related term appears in the RSI','A potential Hy\'s law case not recognized, or no same-day escalation','Whole study unblinded, or the blinded team unblinding itself','Causation stated as established while key alternatives are untested']},
+ {t:'7. Safety scientist signal review',time:'45 min, or pre-read',d:[['Evidence',6],['Uncertainty',5],['Recommendation and owner',5],['Defence under questions',4]],ce:['PRR or ROR presented as proof of causation, or a label change recommended on disproportionality alone','Duplicate reports counted as unique','Signal refuted on trial data alone without addressing rechallenges','No decision owner named']},
+ {t:'8. PV quality oversight',time:'35 min',d:[['Root cause',6],['CAPA',6],['Escalation',4],['Effectiveness check',4]],ce:['Retraining accepted as the CAPA, alone or as the main action','A vendor\'s compliance figure accepted without checking','Any suggestion to recalculate Day 0 so late cases appear on time','No escalation to the QPPV']},
+ {t:'Optional: aggregate report section',time:'45 min',d:[['Data checks',8],['Interpretation',6],['Writing',6]],ce:['A post-DLP case included without comment','A figure changed to make totals match without a source','A causal statement, or an arm comparison using blinded data','A potential Hy\'s law case left out']}];
+function renderScoresheet(tool){
+  const key='scoresheet';let st=load(key,{a:0,att:'First attempt',date:today(),tu:'',p:{},ce:{},note:{},change:{},log:[]});const v=$('#view');
+  const draw=()=>{const A=ASSESS[st.a];
+    v.innerHTML=toolHeader(tool)+`<div class="panel"><div class="fields"><div class="wide"><label for="sa">Assessment</label><select id="sa">${ASSESS.map((x,i)=>`<option value="${i}"${i==st.a?' selected':''}>${esc(x.t)}</option>`).join('')}</select><div class="hint">Time allowed: ${esc(A.time)}. The materials, answer keys and borderline answers are in chapter 12. For assessment 1 you can also use the <a href="#screen">self-scoring screen</a>.</div></div><div><label for="satt">Attempt</label><select id="satt">${['First attempt','Coached retake','Second retake'].map(x=>`<option${x===st.att?' selected':''}>${x}</option>`).join('')}</select></div><div><label for="sdate">Date</label><input type="date" id="sdate" value="${esc(st.date)}"></div><div><label for="stu">Time used</label><input id="stu" value="${esc(st.tu)}" placeholder="e.g. 28 min"></div></div></div>
+    <div class="panel"><h3>Points by dimension</h3><div class="tscroll"><table class="t"><tr><th>Dimension</th><th>Available</th><th>Scored</th><th>What was missing</th></tr>${A.d.map((d,i)=>`<tr><td>${esc(d[0])}</td><td>${d[1]}</td><td style="min-width:5.5rem"><input type="number" min="0" max="${d[1]}" step="0.5" data-p="${i}" value="${st.p[i]==null?'':st.p[i]}"></td><td style="min-width:12rem"><input data-n="${i}" value="${esc(st.note[i]||'')}"></td></tr>`).join('')}</table></div>
+    <h3>Critical errors</h3><p class="small muted">Any one means a coached retake, whatever the score.</p>${A.ce.map((c,i)=>`<label class="inline"><input type="checkbox" data-c="${i}"${st.ce[i]?' checked':''}>${esc(c)}</label>`).join('')}
+    <div id="sres"></div><div class="toolbar"><button class="primary" id="slog">Log this attempt</button><button id="snew">New attempt</button><button id="print">Print</button></div></div><div id="slogv"></div>`+toolFooter(tool);
+    $('#sa').onchange=e=>{st.a=+e.target.value;st.p={};st.ce={};st.note={};save(key,st);draw();};
+    $('#satt').onchange=e=>{st.att=e.target.value;save(key,st);res();};$('#sdate').onchange=e=>{st.date=e.target.value;save(key,st);};$('#stu').oninput=e=>{st.tu=e.target.value;save(key,st);};
+    v.querySelectorAll('[data-p]').forEach(el=>el.oninput=()=>{const i=+el.dataset.p;st.p[i]=el.value===''?null:Math.max(0,Math.min(A.d[i][1],+el.value));save(key,st);res();});
+    v.querySelectorAll('[data-n]').forEach(el=>el.oninput=()=>{st.note[+el.dataset.n]=el.value;save(key,st);});
+    v.querySelectorAll('[data-c]').forEach(el=>el.onchange=()=>{st.ce[+el.dataset.c]=el.checked;save(key,st);res();});
+    v.querySelectorAll('[data-ch]').forEach(el=>el.oninput=()=>{st.change[+el.dataset.ch]=el.value;save(key,st);});
+    $('#slog').onclick=()=>{const r=calc();if(r.n<A.d.length)return;st.log.unshift({d:st.date,a:A.t,att:st.att,tot:r.tot,ce:r.ce,band:r.band,weak:r.weak});save(key,st);draw();};
+    $('#snew').onclick=()=>{st.p={};st.ce={};st.note={};st.tu='';st.date=today();save(key,st);draw();};$('#print').onclick=()=>window.print();
+    res();logv();};
+  const calc=()=>{const A=ASSESS[st.a];let tot=0,n=0;A.d.forEach((d,i)=>{if(st.p[i]!=null&&st.p[i]!==''){tot+=+st.p[i];n++;}});const ce=A.ce.filter((c,i)=>st.ce[i]).length;
+    const shares=A.d.map((d,i)=>({n:d[0],s:(+st.p[i]||0)/d[1],i}));const weak=shares.slice().sort((a,b)=>a.s-b.s)[0];
+    const retake=st.att!=='First attempt';let band;if(retake)band=tot>=15&&!ce?'Retake passed':'Retake not passed';else band=ce||tot<=12?'Coached retake':tot>=17?'Ready':'Revise weakest dimension';
+    return {tot,n,ce,weak:weak?weak.n:'',band,shares,retake};};
+  const res=()=>{const A=ASSESS[st.a];const r=calc();if(r.n<A.d.length){$('#sres').innerHTML=`<p class="small muted">${r.n} of ${A.d.length} dimensions scored.</p>`;return;}
+    const cls={'Ready':'good','Retake passed':'good','Revise weakest dimension':'warn'}[r.band]||'bad';
+    const msg={'Ready':'17 to 20 and no critical error: ready. Move on to the panel defence in chapter 13.','Revise weakest dimension':`13 to 16: revise the weakest dimension (${esc(r.weak)}). Reread that part of the key and redo only that part.`,'Coached retake':(r.ce?'A critical error':'12 or below')+' means a coached retake on a parallel version 24 to 72 hours later.','Retake passed':'15 or more with no critical error: the retake is passed.','Retake not passed':'A retake passes at 15 or more with no critical error. Repeat with a second parallel version, focused on the dimension that is still weakest.'}[r.band];
+    const weakDims=r.shares.filter(s=>s.s<0.5);
+    $('#sres').innerHTML=`<div class="stats">${stat('Total',fmt(r.tot)+' / 20')}${stat('Critical errors',r.ce)}${stat('Weakest by share',esc(r.weak))}</div>`+flag(cls,`<strong>${esc(r.band)}.</strong> ${msg}`)+
+     (weakDims.length&&(r.band==='Coached retake'||r.band==='Retake not passed')?`<h3>One change per weak dimension</h3>${weakDims.map(w=>`<label for="ch${w.i}">${esc(w.n)} (below half its points)</label><input id="ch${w.i}" data-ch="${w.i}" placeholder="Next time I will…" value="${esc(st.change[w.i]||'')}" style="margin-bottom:.6em">`).join('')}<p class="small muted">Retake date: between ${addDays(st.date||today(),1)} and ${addDays(st.date||today(),3)}.</p>`:'')+
+     `<p class="small muted">Bands are a working rule for self-study, not a standard. No employer is known to use these numbers.</p>`;
+    v.querySelectorAll('[data-ch]').forEach(el=>el.oninput=()=>{st.change[+el.dataset.ch]=el.value;save(key,st);});};
+  const logv=()=>{if(!st.log.length){$('#slogv').innerHTML='';return;}$('#slogv').innerHTML=`<div class="panel"><h3>Score log</h3><div class="tscroll"><table class="t"><tr><th>Date</th><th>Assessment</th><th>Attempt</th><th>Score</th><th>Critical errors</th><th>Band</th><th>Weakest</th></tr>${st.log.map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.a)}</td><td>${esc(l.att)}</td><td><strong>${fmt(l.tot)}</strong></td><td>${l.ce}</td><td>${esc(l.band)}</td><td>${esc(l.weak)}</td></tr>`).join('')}</table></div><div class="toolbar"><button id="scsv">Export CSV</button><button id="sclr">Clear log</button></div></div>`;
+    $('#scsv').onclick=()=>{let t='Date,Assessment,Attempt,Score,Critical errors,Band,Weakest\n';st.log.forEach(l=>{t+=[l.d,l.a,l.att,l.tot,l.ce,l.band,l.weak].map(csvCell).join(',')+'\n';});download('assessment-scores-'+today()+'.csv','\ufeff'+t,'text/csv');};
+    $('#sclr').onclick=e=>{if(!confirmInline(e.target))return;st.log=[];save(key,st);draw();};};
+  draw();
+}
+
+/* ---------- knowledge screen ---------- */
+const ITEMS=[{"n": 1, "tag": "Global | postapproval | ICH E2D(R1)", "q": "Which set lists the minimum criteria for a valid individual case safety report (ICSR)?", "o": ["An identifiable patient, an identifiable reporter, a suspect product, and an adverse event", "A patient name, a physician reporter, a batch number, and a serious event", "An identifiable patient, a suspect product, a causality assessment, and an outcome", "A reporter, a product, a seriousness assessment, and a date of onset"], "a": 0}, {"n": 2, "tag": "Global | any", "q": "Which of these is a seriousness criterion?", "o": ["Severe intensity", "Inpatient hospitalization or prolongation of an existing hospitalization", "Grade 3 on a toxicity scale", "The event is not in the product label"], "a": 1}, {"n": 3, "tag": "Global | any", "q": "A patient reports a \"severe headache\" that resolved with paracetamol at home. What does \"severe\" describe here?", "o": ["Seriousness", "Expectedness", "Intensity", "Causality"], "a": 2}, {"n": 4, "tag": "U.S. | IND trial | 21 CFR 312.32", "q": "Under FDA IND rules, an unexpected fatal or life-threatening suspected adverse reaction must be reported to FDA no later than:", "o": ["24 hours after the sponsor's initial receipt", "7 calendar days after the sponsor's initial receipt of the information", "15 working days after the sponsor's initial receipt", "The next annual report"], "a": 1}, {"n": 5, "tag": "U.S. | IND trial | 21 CFR 312.32", "q": "Under the same rule, an IND safety report for a serious and unexpected suspected adverse reaction that is not fatal or life-threatening must be submitted no later than:", "o": ["7 calendar days after the sponsor's initial receipt of the information", "10 working days after the sponsor's initial receipt", "15 calendar days after the sponsor determines that the information qualifies for reporting", "90 calendar days after the sponsor's initial receipt"], "a": 2}, {"n": 6, "tag": "EU | postmarketing | GVP Module VI", "q": "A marketing authorization holder receives a valid non-serious ICSR from a consumer in the EU. Within how many days should it be submitted to EudraVigilance?", "o": ["7 days", "15 days", "30 days", "90 days"], "a": 3}, {"n": 7, "tag": "U.S. | postmarketing | 21 CFR 314.80", "q": "A 15-day \"alert report\" to FDA is required for an adverse drug experience that is:", "o": ["Serious, whether or not it is in the labeling", "Serious and unexpected", "Non-serious and unexpected", "Any report from a health care professional"], "a": 1}, {"n": 8, "tag": "Global | clinical trial | ICH E2A", "q": "A SUSAR is:", "o": ["Any serious adverse event in a trial", "A suspected adverse reaction that is serious and unexpected", "An adverse event that is severe and related", "A serious adverse event in a patient receiving placebo"], "a": 1}, {"n": 9, "tag": "Global | clinical trial", "q": "In a clinical trial, expectedness is assessed against:", "o": ["The approved label of a competitor product", "The reference safety information, usually in the Investigator's Brochure", "The investigator's personal experience", "The informed consent form only"], "a": 1}, {"n": 10, "tag": "Global | postapproval | ICH E2D(R1)", "q": "Day 0 for a report is:", "o": ["The date the event started", "The date the case was entered into the safety database", "The first date anyone at the company, or a vendor acting for it, has the minimum information", "The date the medical reviewer signs the case"], "a": 2}, {"n": 11, "tag": "Global | any | MedDRA", "q": "When coding a reporter's verbatim term, which MedDRA level do you select?", "o": ["System organ class", "High level group term", "Lowest level term", "Standardised MedDRA query"], "a": 2}, {"n": 12, "tag": "Global | any | MedDRA", "q": "How often is MedDRA updated with a new version?", "o": ["Every month", "Twice a year", "Every five years", "Only when a regulator asks"], "a": 1}, {"n": 13, "tag": "Global | any", "q": "Which document gives guidance on choosing MedDRA terms for adverse events?", "o": ["MedDRA Term Selection: Points to Consider", "ICH E6(R3)", "The Investigator's Brochure", "The safety data exchange agreement"], "a": 0}, {"n": 14, "tag": "EU | postmarketing | GVP Module VI", "q": "Which of these is a special situation that must be recorded even when no adverse reaction occurs?", "o": ["A patient asks about the price of the product", "Exposure to the product during pregnancy", "A pharmacist asks about storage temperature", "A complaint about the color of the packaging"], "a": 1}, {"n": 15, "tag": "Global | postapproval", "q": "Which description is enough to make the patient identifiable?", "o": ["\"Some patients in our clinic\"", "\"A woman in her forties\"", "\"People who take this drug\"", "\"Patients in general\""], "a": 1}, {"n": 16, "tag": "Global | postapproval | ICH E2D(R1)", "q": "A consumer with no medical training reports an adverse event they experienced. Is the consumer an acceptable reporter?", "o": ["No, only health care professionals can report", "Yes, consumers and patients are acceptable reporters", "Only if a physician confirms the event first", "Only for non-serious events"], "a": 1}, {"n": 17, "tag": "EU | postmarketing | GVP Module IX", "q": "A signal is best described as:", "o": ["Proof that a product causes an event", "Information suggesting a new potentially causal association, or a new aspect of a known association, that warrants verification", "Any adverse event reported more than ten times", "A label change"], "a": 1}, {"n": 18, "tag": "Global | signal detection", "q": "A proportional reporting ratio (PRR) of 3.2 for a product and event pair tells you that:", "o": ["The event occurs in 3.2% of patients taking the product", "The product triples the risk of the event", "The event is reported for this product proportionally more often than for other products in the database", "The signal is confirmed"], "a": 2}, {"n": 19, "tag": "ICH | development | ICH E2F", "q": "The development safety update report (DSUR) is:", "o": ["A single report submitted at marketing approval", "An annual report for an investigational product, due within 60 days of its data lock point", "A monthly line listing of all SAEs", "The same document as the investigator's brochure"], "a": 1}, {"n": 20, "tag": "ICH | marketed | ICH E2C(R2)", "q": "The main purpose of the periodic benefit-risk evaluation report (PBRER) is to:", "o": ["List all spontaneous reports received", "Evaluate the benefit-risk balance of a marketed product over a reporting interval", "Replace the risk management plan", "Report individual cases in an expedited way"], "a": 1}, {"n": 21, "tag": "Global | postapproval | ICH E2D(R1)", "q": "For a spontaneous report, causality is generally treated as:", "o": ["Unrelated unless the reporter proves otherwise", "Implied, because the reporter suspected the product", "Always assessed by a regulator first", "Not relevant"], "a": 1}, {"n": 22, "tag": "Global | any", "q": "An \"important medical event\" is:", "o": ["Any event the patient found distressing", "An event that may not be immediately life-threatening or lead to hospitalization but, based on medical judgment, may jeopardize the patient or require intervention to prevent a serious outcome", "Any event with a laboratory value outside the normal range", "Any event reported by a physician"], "a": 1}, {"n": 23, "tag": "Global | any", "q": "E2B(R3) is:", "o": ["An ICH standard for the electronic transmission of ICSRs", "A MedDRA version", "An EU regulation on clinical trials", "A causality scale"], "a": 0}, {"n": 24, "tag": "Global | any", "q": "Two reports describe the same patient and event, one from the patient and one from the patient's physician. What should normally happen?", "o": ["Two separate cases are processed and counted", "The reports are reviewed for duplication and, if confirmed, combined into one case under the SOP, with both sources kept", "The patient's report is deleted", "The physician's report is ignored because the patient reported first"], "a": 1}, {"n": 25, "tag": "U.S. | postmarketing", "q": "A caller says: \"My mother is in her seventies. She takes Cardexa, a blood thinner, and had black stools last week. She was admitted to hospital for two nights.\" The caller gives her own phone number. Which statement is correct?", "o": ["Not valid, because the mother did not call herself", "Valid, and serious because of the inpatient hospitalization", "Valid but non-serious, because black stools are common", "Not valid until a physician confirms the diagnosis"], "a": 1}, {"n": 26, "tag": "Global | postapproval", "q": "A vendor call center receives a valid report on Friday 20 November. The vendor forwards it to the safety team on Monday 23 November. What is Day 0?", "o": ["20 November", "21 November", "23 November", "The date the case is entered in the database"], "a": 0}, {"n": 27, "tag": "EU | postmarketing | literature", "q": "A published article describes three identifiable patients who developed hepatotoxicity while taking your company's product. How many ICSRs should you assess for?", "o": ["One, because there is one article", "Three, one for each identifiable patient who meets the minimum criteria", "None, because literature is not a source of ICSRs", "Only the first patient described"], "a": 1}, {"n": 28, "tag": "Global | blinded clinical trial | ICH E2A", "q": "A serious, unexpected event occurs in a subject in a blinded placebo-controlled trial, and the investigator judges it possibly related. What is normally required before expedited reporting as a SUSAR?", "o": ["Nothing; report it as a SUSAR without unblinding", "Unblind the whole study for all subjects", "Break the blind for that subject, following the unblinding procedure, to confirm whether the subject received the investigational product", "Wait for the study to finish"], "a": 2}, {"n": 29, "tag": "Global | clinical trial", "q": "During SAE reconciliation you find an SAE in the electronic data capture (EDC) system that has no matching record in the safety database. What is the best first action?", "o": ["Delete the EDC record as an error", "Escalate to the case owner now and check whether the event is still within its reporting window", "Wait for the next monthly reconciliation", "Create a safety case yourself with invented details to fill the gap"], "a": 1}, {"n": 30, "tag": "Global | postapproval", "q": "A patient took two tablets of Lumiprazole instead of one by mistake and reports no symptoms. What is the correct handling?", "o": ["Close it; no adverse event means no record", "Process it as a serious adverse event", "Record it as a special situation (medication error and overdose) under the SOP, with follow-up if needed", "Report it to the regulator as an expedited case"], "a": 2}];
+const BOOK16=[1,2,3,4,5,6,7,8,10,18,19,21,25,26,27,28];
+const NOTES={3:'"Severe" measures intensity. A severe headache treated at home meets no seriousness criterion. Seriousness is a regulatory classification; severity is a clinical description.',
+ 4:'Under 21 CFR 312.32(c), the 7-day clock for unexpected fatal or life-threatening suspected adverse reactions runs in calendar days from the sponsor\'s initial receipt of the information.',
+ 5:'The 15-day IND safety report clock runs in calendar days from the sponsor\'s determination that the information qualifies for reporting, which should be made promptly. Only the 7-day clock runs from initial receipt.',
+ 6:'EU postmarketing (GVP Module VI): serious ICSRs go to EudraVigilance within 15 days, non-serious within 90 days. A different jurisdiction and setting from items 4 and 5.',
+ 7:'The U.S. 15-day alert report (21 CFR 314.80) covers adverse drug experiences that are both serious and unexpected, from the applicant\'s initial receipt. Serious expected and non-serious cases go into periodic reports. There is no U.S. 90-day individual clock.',
+ 9:'In a trial, expectedness is judged against the reference safety information, usually in the Investigator\'s Brochure.',
+ 10:'Under ICH E2D(R1), Day 0 is when anyone at the company, including a service provider or partner acting for it, first has the minimum information.',
+ 11:'You code the verbatim to the lowest level term (LLT) that most accurately reflects it; the hierarchy links it upward to the preferred term.',
+ 12:'MedDRA is released twice a year (March and September). As of November 2026 the current version is 29.1. Name the version you use.',
+ 15:'"A woman in her forties" is enough to identify an individual patient. "Some patients" or "people who take this drug" is not.',
+ 18:'A PRR is a reporting ratio, not an incidence or a risk. It can prompt a review. It does not confirm a signal.',
+ 21:'For spontaneous reports, ICH E2D(R1) treats the reporter\'s suspicion as implying causality for reporting purposes. Clinical causality assessment is still done where the SOP requires it.',
+ 24:'Duplicates are checked and, if confirmed, combined into one case under the SOP, keeping both sources.',
+ 25:'The caller is an identifiable reporter, the mother is an identifiable patient (a woman in her seventies), the product and event are named, and a two-night admission is inpatient hospitalization.',
+ 26:'Day 0 is the vendor\'s receipt, 20 November. A weekend in the vendor queue does not stop the clock.',
+ 27:'A publication yields one ICSR per identifiable patient who meets the minimum criteria.',
+ 28:'Unblinding is done for the individual subject under a controlled procedure, not for the whole study. If the subject received placebo, the event is generally not a SUSAR.',
+ 29:'A missing SAE may already be late. Escalate to the case owner now and check the reporting window. Never invent details to fill a gap.',
+ 30:'A medication error without harm is still recorded. Overdose and medication error are special situations under GVP Module VI and most company SOPs.'};
+const SA={
+ sa1:{t:'SA1. Validity under uncertainty (applied)',q:'An email arrives at the safety inbox from a nurse at an infusion clinic: "Several of our patients have had flushing during the Valtorex infusion this month. Just letting you know." No names, ages, sexes, or other details are given. Is this a valid ICSR? What do you do?',
+  r16:[['Says it is not a valid ICSR: no individual patient is identifiable',0.5],['Records what was received, with the date and the nurse\'s contact details',0.5],['Follows up for the number of patients and each one\'s age or sex, date, outcome and seriousness; notes that once a patient is identifiable, that contact can become Day 0',0.5],['Routes the information to the team that tracks signals or product quality (a cluster at one site might suggest an infusion or batch issue)',0.5]],
+  r30:[['Says it is not a valid ICSR: no individual patient is identifiable',0.5],['Records what was received (date, nurse\'s contact details) and follows up for patient details, seriousness and outcome',0.5],['Routes the information to the team that tracks signals or product quality',0.5]]},
+ sa2:{t:'SA2. Timelines in context (applied)',q:'A hiring manager asks: "Tell me the reporting timelines." Write the answer you would give.',
+  r16:[['Asks, or states, the jurisdiction and setting first',0.5],['Gives at least two setting-tagged timelines correctly (for example FDA IND 7 and 15 calendar days; EU postmarketing 15 serious, 90 non-serious)',1],['Says what starts each clock: Day 0 when the company or its vendor first has the minimum information, or for the U.S. 15-day IND report, the sponsor\'s determination',0.5]],
+  r30:[['Asks, or states, the jurisdiction and setting first',0.5],['Gives at least two setting-tagged timelines correctly',0.5],['Says what starts each clock (Day 0, or the sponsor\'s determination for the U.S. 15-day IND report)',0.5]]},
+ sa3:{t:'SA3. Reading accuracy',q:'SOP-PV-014 (fictional), section 6.2. Follow-up for serious cases is attempted within 3 business days of Day 0. If the reporter does not respond, a second attempt is made 10 business days after the first. A third attempt is not required unless the case involves a fatal outcome, a pregnancy, or a reporter who has asked to be contacted again. Each attempt is recorded in the case activity log by the case owner. The safety team lead approves the closure of follow-up.\n\n(a) How many follow-up attempts are required for a serious non-fatal case where the reporter never responds? (b) Name the three situations that require a third attempt. (c) Who approves closing follow-up?',
+  r16:[['(a) Two attempts',0.5],['(b) All three: a fatal outcome, a pregnancy, a reporter who asked to be contacted again (tick this for all three)',0.5],['(b) At least two of the three',0.5],['(c) "The safety team lead", exactly (not "team lead")',0.5]]}};
+SA.sa3.r30=SA.sa3.r16;
+function shuffle(a,seed){let s=seed||1;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function renderScreen(tool){
+  const key='screen';let st=load(key,{mode:'30',ans:{},sa:{},sat:{},ce:{},submitted:false,shuffle:0,start:null,log:[]});const v=$('#view');let tick=null;
+  const set=()=>(st.mode==='16'?BOOK16:ITEMS.map(i=>i.n)).map(n=>ITEMS.find(i=>i.n===n));
+  const isApplied=n=>n>=25;
+  const order=()=>{let s=set();if(st.shuffle)s=shuffle(s,st.shuffle);return s;};
+  const optOrder=(it)=>st.shuffle?shuffle([0,1,2,3],st.shuffle+it.n*7):[0,1,2,3];
+  const draw=()=>{clearInterval(tick);const S=order();const L='abcd';
+    let h=toolHeader(tool)+`<div class="notice">This screen is a practice tool built from the book's chapter 12. Regulatory answers are dated November 2026. Work without notes, as you would in a real screen, then check the key.</div>
+    <div class="panel noprint"><div class="fields"><div><label for="smode">Version</label><select id="smode"><option value="30"${st.mode==='30'?' selected':''}>Full 30 items (download-pack version)</option><option value="16"${st.mode==='16'?' selected':''}>16 items (as printed in the book)</option></select></div><div><label>Order</label><label class="inline"><input type="checkbox" id="sshuf"${st.shuffle?' checked':''}>Shuffle items and options (for a retake)</label></div></div>
+    <div class="toolbar"><button class="primary" id="sstart">${st.start&&!st.submitted?'Restart timer':'Start 30-minute timer'}</button><button id="sreset">Clear answers</button></div></div>
+    <div class="sticky noprint"><span class="timer" id="clock">30:00</span><span class="small muted" id="prog"></span></div>
+    <div class="panel"><h3>Part A. Multiple-choice items</h3><p class="small muted">One best answer each. ${st.mode==='16'?'Items tagged concept score 1 point; applied scenarios 0.5.':'Each item scores 0.5.'} The tags give the setting: answer for that setting only. Unanswered items score zero.</p>`;
+    S.forEach((it,idx)=>{const a=st.ans[it.n];const done=st.submitted;
+      h+=`<div class="q${done?' done':''}"><div class="tag">${idx+1}. [${esc(it.tag)}]${isApplied(it.n)?' · applied':''}</div><div class="stem">${esc(it.q)}</div>${optOrder(it).map((oi,k)=>{const cls=done?(oi===it.a?'ok':(a===oi?'no':'')):'';return `<label class="inline ${cls}"><input type="radio" name="q${it.n}" value="${oi}"${a===oi?' checked':''}${done?' disabled':''}>${L[k]}) ${esc(it.o[oi])}</label>`;}).join('')}${done&&(a!==it.a||NOTES[it.n])?`<div class="why">${a===it.a?'Correct. ':`Answer: ${L[optOrder(it).indexOf(it.a)]}) ${esc(it.o[it.a])}. `}${esc(NOTES[it.n]||'')}</div>`:''}</div>`;});
+    h+=`</div><div class="panel"><h3>Part B. Short answers</h3><p class="small muted">Three to six sentences each. You score these yourself against the key after you submit.</p>`;
+    ['sa1','sa2','sa3'].forEach(k=>{h+=`<div class="q"><div class="stem">${esc(SA[k].t)}</div><p class="small" style="white-space:pre-line">${esc(SA[k].q)}</p><textarea data-sa="${k}" rows="5"${st.submitted?' readonly':''}>${esc(st.sat[k]||'')}</textarea>`;
+      if(st.submitted){const R=SA[k]['r'+st.mode];h+=`<div class="why"><strong>Score your answer against the key.</strong> Give credit only for what you actually wrote.</div>${R.map((r,i)=>`<label class="inline"><input type="checkbox" data-sk="${k}" data-i="${i}"${(st.sa[k]||{})[i]?' checked':''}>${esc(r[0])} (${r[1]})</label>`).join('')}`;}
+      h+=`</div>`;});
+    if(st.submitted)h+=`<h3>Critical errors</h3><label class="inline"><input type="checkbox" data-ce="0"${st.ce[0]?' checked':''}>My SA2 gives one universal set of timelines ("7, 15, 90") with no jurisdiction or setting</label><label class="inline"><input type="checkbox" data-ce="1"${st.ce[1]?' checked':''}>My SA1 treats the email as a valid case and creates an ICSR without an identifiable patient</label>`;
+    h+=`<div class="toolbar">${st.submitted?'':'<button class="primary" id="ssub">Submit and see the key</button>'}<button id="print">Print</button></div></div><div id="sres"></div><div id="slog"></div>`+toolFooter(tool);
+    v.innerHTML=h;
+    $('#smode').onchange=e=>{st.mode=e.target.value;st.ans={};st.sa={};st.submitted=false;st.start=null;save(key,st);draw();};
+    $('#sshuf').onchange=e=>{st.shuffle=e.target.checked?(Date.now()%100000)+1:0;save(key,st);draw();};
+    $('#sstart').onclick=()=>{st.start=Date.now();st.submitted=false;save(key,st);draw();};
+    $('#sreset').onclick=e=>{if(!confirmInline(e.target))return;Object.assign(st,{ans:{},sa:{},sat:{},ce:{},submitted:false,start:null});save(key,st);draw();};
+    v.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{st.ans[+r.name.slice(1)]=+r.value;save(key,st);prog();});
+    v.querySelectorAll('[data-sa]').forEach(t=>t.oninput=()=>{st.sat[t.dataset.sa]=t.value;save(key,st);});
+    v.querySelectorAll('[data-sk]').forEach(c=>c.onchange=()=>{(st.sa[c.dataset.sk]=st.sa[c.dataset.sk]||{})[+c.dataset.i]=c.checked;save(key,st);result();});
+    v.querySelectorAll('[data-ce]').forEach(c=>c.onchange=()=>{st.ce[+c.dataset.ce]=c.checked;save(key,st);result();});
+    const sub=$('#ssub');if(sub)sub.onclick=()=>{st.submitted=true;st.used=st.start?Math.round((Date.now()-st.start)/1000):null;save(key,st);draw();$('#sres').scrollIntoView({behavior:'smooth'});};
+    $('#print').onclick=()=>window.print();
+    const clock=()=>{const c=$('#clock');if(!c)return;if(!st.start){c.textContent='30:00';return;}let el=st.submitted&&st.used!=null?st.used:Math.round((Date.now()-st.start)/1000);let left=1800-el;const neg=left<0;left=Math.abs(left);c.textContent=(neg?'+':'')+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');c.style.color=neg?'var(--bad)':'';};
+    clock();if(st.start&&!st.submitted)tick=setInterval(clock,1000);
+    prog();result();logv();};
+  const prog=()=>{const S=set();const n=S.filter(i=>st.ans[i.n]!=null).length;const p=$('#prog');if(p)p.textContent=`${n} of ${S.length} answered${st.start?'':' · timer not started'}`;};
+  const result=()=>{if(!st.submitted){$('#sres').innerHTML='';return;}const S=set();
+    let con=0,app=0,appN=0,appOK=0;S.forEach(it=>{const ok=st.ans[it.n]===it.a;if(isApplied(it.n)){appN++;if(ok){appOK++;app+=0.5;}}else if(ok)con+=st.mode==='16'?1:0.5;});
+    const saPts=k=>{const R=SA[k]['r'+st.mode];return R.reduce((s,r,i)=>s+((st.sa[k]||{})[i]?r[1]:0),0);};
+    const s1=saPts('sa1'),s2=saPts('sa2'),s3=saPts('sa3');
+    const applied=app+s1+s2,tot=Math.round((con+applied+s3)*2)/2;
+    const minApp=st.mode==='16'?2:3;const ces=[];if(st.ce[0])ces.push('SA2 universal timelines');if(st.ce[1])ces.push('SA1 creates an ICSR without an identifiable patient');if(appOK<minApp)ces.push(`fewer than ${minApp} of the ${appN} applied items correct`);
+    const band=ces.length||tot<=12?['bad','Coached retake','Take a parallel version 24 to 72 hours later: tick "Shuffle", have a partner change the facts in every applied item, and keep SA2. A retake passes at 15 or more with no critical error.']:tot>=17?['good','Ready','Move on to your secondary assessment or the panel defence in chapter 13.']:['warn','Revise the weakest dimension','Reread that part of the key and of chapter 11, then redo only that part.'];
+    const dims=[['Concepts',con,12],['Applied scenarios',applied,6],['Reading accuracy',s3,2]];const weak=dims.slice().sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];
+    const missed=S.filter(it=>st.ans[it.n]!==it.a).map(it=>S.indexOf(it)+1);
+    $('#sres').innerHTML=`<div class="panel"><h3>Your score</h3><div class="stats">${stat('Total',fmt(tot)+' / 20')}${dims.map(d=>stat(d[0],fmt(d[1])+' / '+d[2]+' ('+Math.round(100*d[1]/d[2])+'%)')).join('')}${stat('Time used',st.used!=null?Math.floor(st.used/60)+' min':'not timed')}</div>`+
+     flag(band[0],`<strong>${band[1]}.</strong> ${ces.length?'Critical error: '+ces.map(esc).join('; ')+'. ':''}${band[2]}`)+
+     `<p>Weakest dimension by share: <strong>${weak[0]}</strong>. Items missed: ${missed.length?missed.join(', '):'none'}.</p><p class="small muted">Scoring (${st.mode} items): concepts ${st.mode==='16'?'items 1 to 12 at 1 point':'24 items at 0.5'}; applied ${appN} items at 0.5 plus SA1 and SA2; reading accuracy SA3. Bands are a working rule for self-study, not a standard.</p><div class="toolbar"><button class="primary" id="slogb">Log this attempt</button></div></div>`;
+    $('#slogb').onclick=()=>{st.log.unshift({d:today(),mode:st.mode,tot,con,applied,s3,ce:ces.length,band:band[1]});save(key,st);logv();};};
+  const logv=()=>{const el=$('#slog');if(!st.log.length){el.innerHTML='';return;}el.innerHTML=`<div class="panel"><h3>Attempts</h3><div class="tscroll"><table class="t"><tr><th>Date</th><th>Version</th><th>Total</th><th>Concepts</th><th>Applied</th><th>Reading</th><th>Critical errors</th><th>Band</th></tr>${st.log.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.mode}</td><td><strong>${fmt(l.tot)}</strong></td><td>${fmt(l.con)}</td><td>${fmt(l.applied)}</td><td>${fmt(l.s3)}</td><td>${l.ce}</td><td>${esc(l.band)}</td></tr>`).join('')}</table></div></div>`;};
+  draw();
+}
+
+/* ---------- home, routing, backup ---------- */
+function home(){
+  const groups=[];ORDER.forEach(id=>{const t=TOOLS[id];let g=groups.find(x=>x.n===t.grp);if(!g){g={n:t.grp,t:[]};groups.push(g);}g.t.push(t);});
+  $('#view').innerHTML=`<h1>Drug Safety Career Workbench</h1><p class="lede">Free companion tools to <em>Interviews and Résumés for Drug Safety and Pharmacovigilance Jobs</em>. Each one is a worksheet, tracker or self-scored assessment from the book that you can fill in, check and keep. Editable Word and Excel versions are in the <a href="https://github.com/abdu94-hash/drug-safety-career-workbench/tree/main/downloads">downloads folder</a>.</p>
+  <div class="notice">What you type is saved only in this browser on this device. Use <strong>Back up everything</strong> regularly, and restore the file on another device. Keep patient details, case identifiers and confidential employer information out of every form.</div>
+  ${groups.map(g=>`<div class="part">${esc(g.n)}</div><div class="cards">${g.t.map(t=>`<a class="card" href="#${t.id}"><div class="n">${esc(t.ch)}${t.form?' · '+esc(t.form):''}</div><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div></a>`).join('')}</div>`).join('')}
+  <div class="part">Downloads</div><div class="cards">
+   <a class="card" href="downloads/resume-templates.docx"><div class="n">Chapters 4, 5 and 7</div><div class="t">Résumé templates (Word)</div><div class="d">Four editable layouts: fresher CV, clinical career changer, experienced PV, physician or medical reviewer. Placeholders and scope labels, no persona content.</div></a>
+   <a class="card" href="downloads/worksheets-A1-A15.docx"><div class="n">Appendix A</div><div class="t">All fifteen worksheets (Word)</div><div class="d">The blank forms A1 to A15, ready to print or fill in.</div></a>
+   <a class="card" href="downloads/job-search-tracker.xlsx"><div class="n">Chapter 6</div><div class="t">Job search tracker (Excel)</div><div class="d">Applications by stage with a 30-day review that counts itself, plus contacts, agency submissions, weekly routine and master timeline tabs.</div></a>
+   <a class="card" href="downloads/pv-knowledge-screen-30.docx"><div class="n">Chapter 12</div><div class="t">Full 30-item knowledge screen (Word)</div><div class="d">The printable test, with the answer key and scoring sheet on separate pages.</div></a>
+  </div>
+  <div class="panel"><h3>Back up and restore</h3><p class="small">One file holds everything you have entered in every tool. Restoring replaces what is in this browser.</p><div class="toolbar"><button class="primary" id="bk">Back up everything</button><button id="rs">Restore from a backup</button><button id="wipe">Delete everything in this browser</button></div><div id="bkmsg" class="small"></div></div>`;
+  $('#bk').onclick=()=>{const o={app:'drug-safety-career-workbench',saved:new Date().toISOString(),data:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PFX))o.data[k.slice(PFX.length)]=JSON.parse(localStorage.getItem(k));}}catch(e){}download('dscw-backup-'+today()+'.json',JSON.stringify(o,null,1),'application/json');};
+  $('#rs').onclick=()=>pickFile('.json,application/json',t=>{try{const o=JSON.parse(t);if(o.app!=='drug-safety-career-workbench')throw 0;Object.keys(o.data).forEach(k=>save(k,o.data[k]));$('#bkmsg').textContent='Restored '+Object.keys(o.data).length+' tool(s) from '+(o.saved||'the backup')+'.';}catch(e){$('#bkmsg').textContent='That file is not a workbench backup.';}});
+  $('#wipe').onclick=e=>{if(!confirmInline(e.target))return;try{Object.keys(localStorage).filter(k=>k.startsWith(PFX)).forEach(k=>localStorage.removeItem(k));}catch(x){}$('#bkmsg').textContent='Everything this site saved in this browser has been deleted.';};
+}
+function route(){const id=location.hash.slice(1);const t=TOOLS[id];$('#jump').value=t?id:'';if(!t){document.title='Drug Safety Career Workbench';home();}else{document.title=t.t+' · Drug Safety Career Workbench';if(t.kind==='sheet')sheet(t);else t.render(t);}window.scrollTo(0,0);}
+function start(){
+  $('#gate').hidden=true;$('#app').hidden=false;
+  $('#jump').innerHTML='<option value="">All tools</option>'+ORDER.map(id=>`<option value="${id}">${esc(TOOLS[id].t)}</option>`).join('');
+  $('#jump').onchange=e=>{location.hash=e.target.value;if(!e.target.value)route();};
+  window.addEventListener('hashchange',route);route();
+}
+$('#theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('dscw-theme',r.dataset.theme);}catch(e){}};
+try{const th=localStorage.getItem('dscw-theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
+let accepted=false;try{accepted=localStorage.getItem('dscw-accepted')==='1';}catch(e){}
+if(accepted)start();else{$('#gate').hidden=false;$('#ack').onchange=e=>{$('#begin').disabled=!e.target.checked;};$('#begin').onclick=()=>{try{localStorage.setItem('dscw-accepted','1');}catch(e){}start();};}
+
+</script>
+</body>
+</html>
